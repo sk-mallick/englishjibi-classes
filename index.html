@@ -310,7 +310,8 @@
         }
 
         #menu-toggle-icon {
-            width: 2rem !important; /* 32px */
+            width: 2rem !important;
+            /* 32px */
             height: 2rem !important;
         }
 
@@ -336,9 +337,12 @@
 
         /* Prominent Mobile Drawer Links */
         #mobile-menu .nav-link {
-            font-size: 1.1rem !important; /* Prominent size */
-            font-weight: 700 !important; /* Bolder styling */
-            padding: 0.75rem 1rem !important; /* Generous touch target padding */
+            font-size: 1.1rem !important;
+            /* Prominent size */
+            font-weight: 700 !important;
+            /* Bolder styling */
+            padding: 0.75rem 1rem !important;
+            /* Generous touch target padding */
             display: block;
             border-radius: 8px;
             transition: all 0.25s ease;
@@ -439,7 +443,8 @@
             margin-bottom: 1.5rem;
             width: 140px;
             height: 140px;
-            border-radius: 16px; /* Elegant rounded square */
+            border-radius: 16px;
+            /* Elegant rounded square */
             padding: 4px;
             background: linear-gradient(135deg, rgba(14, 42, 84, 0.08), rgba(242, 175, 19, 0.15));
             transition: transform 0.4s var(--ease-premium), background 0.4s ease, box-shadow 0.4s ease;
@@ -448,7 +453,8 @@
         .team-avatar {
             width: 100%;
             height: 100%;
-            border-radius: 12px; /* Matching inner corner radius */
+            border-radius: 12px;
+            /* Matching inner corner radius */
             object-fit: cover;
             border: 2.5px solid var(--bg-card);
             transition: transform 0.4s var(--ease-premium);
@@ -601,65 +607,129 @@
            Every button on this page uses .blob-fill: four blobs rise from
            below and merge via the #goo SVG filter (defined at the top of
            <body>) instead of a plain color-swap hover. */
-        .btn-primary, .btn-secondary, .btn-gold, .btn-ghost-light {
+        .btn-primary,
+        .btn-secondary,
+        .btn-gold,
+        .btn-ghost-light {
             position: relative;
             z-index: 0;
             overflow: hidden;
             isolation: isolate;
         }
+
         .blob-fill__label {
-            position: relative; z-index: 2;
-            display: inline-flex; align-items: center; gap: 0.35rem;
+            position: relative;
+            z-index: 2;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
         }
+
         .blob-fill__inner {
-            position: absolute; inset: 0; z-index: 1;
-            overflow: hidden; pointer-events: none;
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            overflow: hidden;
+            pointer-events: none;
             border-radius: 6px;
         }
-        .blob-fill__blobs { position: relative; display: block; height: 100%; }
+
+        .blob-fill__blobs {
+            position: relative;
+            display: block;
+            height: 100%;
+        }
+
         .blob-fill__blob {
-            position: absolute; top: 2px;
-            width: 25%; height: 100%;
-            background: var(--blob-fill-color, var(--gold-rich)); border-radius: 100%;
+            position: absolute;
+            top: 2px;
+            width: 25%;
+            height: 100%;
+            background: var(--blob-fill-color, var(--gold-rich));
+            border-radius: 100%;
             transform: translate3d(0, 150%, 0) scale(1.7);
             transition: transform 0.45s;
         }
-        .blob-fill__blob:nth-child(1) { left:  0%; transition-delay: 0s;    }
-        .blob-fill__blob:nth-child(2) { left: 30%; transition-delay: 0.08s; }
-        .blob-fill__blob:nth-child(3) { left: 60%; transition-delay: 0.16s; }
-        .blob-fill__blob:nth-child(4) { left: 90%; transition-delay: 0.24s; }
-        .blob-fill:hover .blob-fill__blob { transform: translateZ(0) scale(1.7); }
-        @media (prefers-reduced-motion: reduce) {
-            .blob-fill__blob { transition: none !important; }
+
+        .blob-fill__blob:nth-child(1) {
+            left: 0%;
+            transition-delay: 0s;
         }
 
-        .btn-primary.blob-fill { --blob-fill-color: var(--gold-rich); }
+        .blob-fill__blob:nth-child(2) {
+            left: 30%;
+            transition-delay: 0.08s;
+        }
+
+        .blob-fill__blob:nth-child(3) {
+            left: 60%;
+            transition-delay: 0.16s;
+        }
+
+        .blob-fill__blob:nth-child(4) {
+            left: 90%;
+            transition-delay: 0.24s;
+        }
+
+        .blob-fill:hover .blob-fill__blob {
+            transform: translateZ(0) scale(1.7);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .blob-fill__blob {
+                transition: none !important;
+            }
+        }
+
+        .btn-primary.blob-fill {
+            --blob-fill-color: var(--gold-rich);
+        }
+
         .btn-primary.blob-fill:hover .blob-fill__label,
         .btn-primary.blob-fill:hover .blob-fill__label i,
-        .btn-primary.blob-fill:hover .blob-fill__label svg { color: var(--brand-red); stroke: var(--brand-red); }
+        .btn-primary.blob-fill:hover .blob-fill__label svg {
+            color: var(--brand-red);
+            stroke: var(--brand-red);
+        }
 
         /* Base .btn-secondary:hover on this page fully swaps the background to
            navy — a navy blob rising on an already-navy background would be
            invisible, so cancel that swap and let the blob be the only fill. */
-        .btn-secondary.blob-fill { --blob-fill-color: var(--brand-navy); }
-        .btn-secondary.blob-fill:hover { background: transparent; }
+        .btn-secondary.blob-fill {
+            --blob-fill-color: var(--brand-navy);
+        }
+
+        .btn-secondary.blob-fill:hover {
+            background: transparent;
+        }
 
         /* .btn-gold is itself gold, so the default gold blob color would be
            invisible against it — use navy instead, same fix .btn-gold never
            had anywhere in the codebase. */
-        .btn-gold.blob-fill { --blob-fill-color: var(--brand-navy); }
+        .btn-gold.blob-fill {
+            --blob-fill-color: var(--brand-navy);
+        }
+
         .btn-gold.blob-fill:hover {
             background: linear-gradient(145deg, #F2AF13 0%, #C78800 100%);
             box-shadow: 0 4px 14px rgba(242, 175, 19, 0.30);
         }
+
         .btn-gold.blob-fill:hover .blob-fill__label,
         .btn-gold.blob-fill:hover .blob-fill__label i,
-        .btn-gold.blob-fill:hover .blob-fill__label svg { color: #FFFFFF; }
+        .btn-gold.blob-fill:hover .blob-fill__label svg {
+            color: #FFFFFF;
+        }
 
-        .btn-ghost-light.blob-fill { --blob-fill-color: var(--gold-rich); }
+        .btn-ghost-light.blob-fill {
+            --blob-fill-color: var(--gold-rich);
+        }
+
         .btn-ghost-light.blob-fill:hover .blob-fill__label,
         .btn-ghost-light.blob-fill:hover .blob-fill__label i,
-        .btn-ghost-light.blob-fill:hover .blob-fill__label svg { color: var(--brand-navy); }
+        .btn-ghost-light.blob-fill:hover .blob-fill__label svg {
+            color: var(--brand-navy);
+        }
 
         /* ── Video Shielding & Extension Overlay Destruction ── */
         video {
@@ -668,6 +738,7 @@
             user-select: none !important;
             -webkit-touch-callout: none !important;
         }
+
         video::-webkit-media-controls,
         video::-webkit-media-controls-enclosure,
         video::-webkit-media-controls-panel,
@@ -678,6 +749,7 @@
             opacity: 0 !important;
             visibility: hidden !important;
         }
+
         /* Force-kill Chrome/Edge Video Speed extension overlays (e.g., Video Speed Controller << 1.00 >>) */
         #vsc-controller,
         .vsc-controller,
@@ -1593,10 +1665,12 @@
             .btn-gold,
             .btn-ghost-light {
                 padding: 0.8rem 1.5rem;
-                font-size: 0.875rem; /* 14px */
+                font-size: 0.875rem;
+                /* 14px */
                 width: 100%;
                 justify-content: center;
-                min-height: 46px; /* Ensuring optimal touch target */
+                min-height: 46px;
+                /* Ensuring optimal touch target */
             }
 
             .stat-card {
@@ -1709,11 +1783,13 @@
 
             .ticker-track {
                 gap: 32px;
-                font-size: 0.75rem; /* Raised to 12px for readability */
+                font-size: 0.75rem;
+                /* Raised to 12px for readability */
             }
 
             .nav-link {
-                font-size: 0.875rem; /* Raised to 14px */
+                font-size: 0.875rem;
+                /* Raised to 14px */
             }
 
             /* Hero image scales down */
@@ -1805,16 +1881,19 @@
             transition: all 0.25s var(--ease-premium);
             user-select: none;
         }
+
         .class-select-card:hover {
             border-color: var(--brand-royal);
             transform: translateY(-2px);
             box-shadow: 0 6px 16px rgba(17, 50, 100, 0.10);
         }
+
         .class-select-card.selected {
             border-color: var(--gold-rich);
             background: linear-gradient(135deg, rgba(242, 175, 19, 0.08) 0%, rgba(14, 42, 84, 0.03) 100%);
             box-shadow: 0 0 0 3px rgba(242, 175, 19, 0.25), 0 8px 20px rgba(14, 42, 84, 0.12);
         }
+
         .school-tag-pill {
             display: inline-flex;
             align-items: center;
@@ -1829,6 +1908,7 @@
             cursor: pointer;
             transition: all 0.2s ease;
         }
+
         .school-tag-pill:hover,
         .school-tag-pill.active {
             border-color: var(--brand-royal);
@@ -1836,6 +1916,7 @@
             color: var(--brand-royal);
             transform: translateY(-1px);
         }
+
         .timing-slot-pill {
             border: 1.5px solid var(--border-default);
             background: var(--bg-card);
@@ -1850,14 +1931,17 @@
             align-items: center;
             justify-content: space-between;
         }
+
         .timing-slot-pill:hover {
             border-color: var(--brand-royal);
         }
+
         .timing-slot-pill.selected {
             border-color: var(--brand-royal);
             background: rgba(17, 50, 100, 0.06);
             color: var(--brand-royal);
         }
+
         .summary-card-highlight {
             background: linear-gradient(145deg, var(--brand-navy) 0%, #081426 100%);
             border: 1px solid rgba(242, 175, 19, 0.30);
@@ -2001,7 +2085,7 @@
             position: relative;
         }
 
-        .app-spec-item + .app-spec-item::before {
+        .app-spec-item+.app-spec-item::before {
             content: '';
             position: absolute;
             left: 0;
@@ -2373,6 +2457,7 @@
                 width: 58px;
                 height: 58px;
             }
+
             .app-phone-slide {
                 flex: 0 0 172px;
             }
@@ -2384,9 +2469,11 @@
                 align-items: center;
                 gap: 1.125rem;
             }
+
             .app-cta-row .btn-primary {
                 width: auto;
             }
+
             .app-phone-slide {
                 flex: 0 0 184px;
             }
@@ -2397,11 +2484,13 @@
             .app-header {
                 gap: 1.25rem;
             }
+
             .app-icon-frame {
                 width: 64px;
                 height: 64px;
                 border-radius: 16px;
             }
+
             .app-meta-actions {
                 flex-direction: row;
                 flex-wrap: wrap;
@@ -2409,6 +2498,7 @@
                 justify-content: space-between;
                 gap: 1rem 1.5rem;
             }
+
             .app-specs-strip {
                 border-top: none;
                 border-bottom: none;
@@ -2417,32 +2507,40 @@
                 align-items: center;
                 gap: 1.1rem;
             }
+
             .app-spec-item {
                 align-items: flex-start;
                 text-align: left;
                 padding: 0;
             }
-            .app-spec-item + .app-spec-item {
+
+            .app-spec-item+.app-spec-item {
                 padding-left: 1.1rem;
             }
-            .app-spec-item + .app-spec-item::before {
+
+            .app-spec-item+.app-spec-item::before {
                 top: 10%;
                 bottom: 10%;
             }
+
             .app-laptop-frame-wrap {
                 max-width: 620px;
                 margin: 0 auto;
             }
+
             .app-view-tabs-wrap::after {
                 display: none;
             }
+
             .app-view-tabs {
                 justify-content: center;
                 padding: 0.15rem 0.1rem;
             }
+
             .app-mobile-track {
                 gap: 1.15rem;
             }
+
             .app-phone-slide {
                 flex: 0 0 188px;
             }
@@ -2457,26 +2555,32 @@
                 gap: 2.5rem;
                 margin-bottom: 2.5rem;
             }
+
             .app-identity-block {
                 flex: 1 1 auto;
                 max-width: 640px;
             }
+
             .app-meta-actions {
                 flex-direction: column;
                 align-items: flex-end;
                 gap: 1rem;
                 flex-shrink: 0;
             }
+
             .app-specs-strip {
                 gap: 1.35rem;
             }
+
             .app-spec-item {
                 align-items: flex-end;
                 text-align: right;
             }
-            .app-spec-item + .app-spec-item {
+
+            .app-spec-item+.app-spec-item {
                 padding-left: 1.35rem;
             }
+
             .app-cta-row {
                 justify-content: flex-end;
             }
@@ -2546,9 +2650,11 @@
             .app-phone-img-wrap {
                 height: 344px;
             }
+
             .app-mobile-track {
                 gap: 1.125rem;
             }
+
             .app-phone-slide {
                 flex: 0 0 calc(50% - 0.5625rem);
             }
@@ -2567,7 +2673,7 @@
             opacity: 0;
             transform: translateY(16px);
             transition: opacity 0.65s var(--ease-premium) var(--reveal-delay, 0ms),
-                        transform 0.65s var(--ease-premium) var(--reveal-delay, 0ms);
+                transform 0.65s var(--ease-premium) var(--reveal-delay, 0ms);
             will-change: opacity, transform;
         }
 
@@ -2578,6 +2684,7 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
+
             .app-reveal,
             .app-reveal.app-reveal-ready,
             .app-reveal.app-reveal-ready.is-revealed {
@@ -2586,6 +2693,7 @@
                 transition: none !important;
                 will-change: auto !important;
             }
+
             .app-laptop-img,
             .app-phone-img,
             .app-mobile-track {
@@ -2601,10 +2709,18 @@
            not the page's. The goo filter would silently stop working and every
            .blob-fill button would render as four hard rectangles with no error.
            The <svg><filter id="goo"> these point at lives at the top of <body>. */
-        .blob-fill__blobs { filter: url('#goo'); }
+        .blob-fill__blobs {
+            filter: url('#goo');
+        }
+
         @supports (filter: url('#goo')) {
-            .blob-fill__blob { transform: translate3d(0, 150%, 0) scale(1.4); }
-            .blob-fill:hover .blob-fill__blob { transform: translateZ(0) scale(1.4); }
+            .blob-fill__blob {
+                transform: translate3d(0, 150%, 0) scale(1.4);
+            }
+
+            .blob-fill:hover .blob-fill__blob {
+                transform: translateZ(0) scale(1.4);
+            }
         }
     </style>
 
@@ -2612,11 +2728,13 @@
 
 <body>
     <!-- SVG gooey filter used by .blob-fill buttons; keep hidden, zero size. -->
-    <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden"
+        aria-hidden="true">
         <defs>
             <filter id="goo">
                 <feGaussianBlur in="SourceGraphic" result="blur" stdDeviation="10"></feGaussianBlur>
-                <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 21 -7" result="goo"></feColorMatrix>
+                <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 21 -7" result="goo">
+                </feColorMatrix>
                 <feBlend in2="goo" in="SourceGraphic" result="mix"></feBlend>
             </filter>
         </defs>
@@ -2656,9 +2774,9 @@
                 <a href="#admission" onclick="navigateTo('admission')" class="btn-primary blob-fill text-sm">
                     <span class="blob-fill__label"><i data-lucide="user-plus" class="w-4 h-4"></i> Enroll Now</span>
                     <span class="blob-fill__inner"><span class="blob-fill__blobs">
-                        <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
-                        <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
-                    </span></span>
+                            <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
+                            <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
+                        </span></span>
                 </a>
             </div>
 
@@ -2692,29 +2810,34 @@
         <div id="mobile-menu" class="lg:hidden overflow-hidden transition-all duration-300" style="max-height: 0;">
             <div class="px-4 pb-4 pt-2 border-t" style="border-color: var(--border-default);">
                 <div class="flex flex-col gap-1">
-                    <a href="#home" class="nav-link py-3 px-3 rounded-lg" data-page="home" onclick="navigateTo('home')">Home</a>
-                    <a href="#about" class="nav-link py-3 px-3 rounded-lg" data-page="about" onclick="navigateTo('about')">About</a>
-                    <a href="#gallery" class="nav-link py-3 px-3 rounded-lg" data-page="gallery" onclick="navigateTo('gallery')">Gallery</a>
-                    <a href="#courses" class="nav-link py-3 px-3 rounded-lg" data-page="courses" onclick="navigateTo('courses')">Courses</a>
+                    <a href="#home" class="nav-link py-3 px-3 rounded-lg" data-page="home"
+                        onclick="navigateTo('home')">Home</a>
+                    <a href="#about" class="nav-link py-3 px-3 rounded-lg" data-page="about"
+                        onclick="navigateTo('about')">About</a>
+                    <a href="#gallery" class="nav-link py-3 px-3 rounded-lg" data-page="gallery"
+                        onclick="navigateTo('gallery')">Gallery</a>
+                    <a href="#courses" class="nav-link py-3 px-3 rounded-lg" data-page="courses"
+                        onclick="navigateTo('courses')">Courses</a>
                     <a href="resources.html" class="nav-link py-3 px-3 rounded-lg">Resources</a>
                     <a href="practice.html" class="nav-link py-3 px-3 rounded-lg">Practice Set</a>
-                    <a href="#contact" class="nav-link py-3 px-3 rounded-lg" data-page="contact" onclick="navigateTo('contact')">Contact</a>
+                    <a href="#contact" class="nav-link py-3 px-3 rounded-lg" data-page="contact"
+                        onclick="navigateTo('contact')">Contact</a>
                 </div>
                 <div class="mt-4 flex flex-col gap-3">
                     <a href="tel:+918328922917" class="btn-ghost-light blob-fill text-center justify-center">
                         <span class="blob-fill__label"><i data-lucide="phone" class="w-4 h-4"></i> Call Now</span>
                         <span class="blob-fill__inner"><span class="blob-fill__blobs">
-                            <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
-                            <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
-                        </span></span>
+                                <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
+                                <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
+                            </span></span>
                     </a>
                     <a href="#admission" onclick="navigateTo('admission')"
                         class="btn-primary blob-fill text-center justify-center">
                         <span class="blob-fill__label"><i data-lucide="user-plus" class="w-4 h-4"></i> Enroll Now</span>
                         <span class="blob-fill__inner"><span class="blob-fill__blobs">
-                            <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
-                            <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
-                        </span></span>
+                                <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
+                                <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
+                            </span></span>
                     </a>
                 </div>
             </div>
@@ -2735,7 +2858,8 @@
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
                     <div class="lg:col-span-7 reveal-on-scroll text-center lg:text-left">
                         <span class="eyebrow">English & Grammar Coaching Center</span>
-                        <h1 class="type-hero mt-2 text-3xl sm:text-4xl lg:text-[2.75rem] xl:text-5xl font-bold leading-tight">
+                        <h1
+                            class="type-hero mt-2 text-3xl sm:text-4xl lg:text-[2.75rem] xl:text-5xl font-bold leading-tight">
                             Shape Your Future at <span style="color: var(--gold-rich);">ENGLISHJIBI</span> Classes
                         </h1>
                         <p class="mt-3.5 text-base sm:text-lg leading-relaxed mx-auto lg:mx-0 max-w-xl"
@@ -2744,22 +2868,28 @@
                             in a supportive learning environment. Specialized coaching for Classes 2 to 10.
                         </p>
                         <div class="flex flex-wrap justify-center lg:justify-start gap-3.5 mt-6">
-                            <a href="#admission" onclick="navigateTo('admission')" class="btn-primary blob-fill text-base py-3 px-6">
+                            <a href="#admission" onclick="navigateTo('admission')"
+                                class="btn-primary blob-fill text-base py-3 px-6">
                                 <span class="blob-fill__label">Enroll Now
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="w-3.5 h-3.5 fill-current shrink-0 inline-block align-middle relative -top-[1px]"><path d="M439.1 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L371.2 256 233.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160zm-352 160l160-160c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L179.2 256 41.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0z"/></svg>
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"
+                                        class="w-3.5 h-3.5 fill-current shrink-0 inline-block align-middle relative -top-[1px]">
+                                        <path
+                                            d="M439.1 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L371.2 256 233.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160zm-352 160l160-160c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L179.2 256 41.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0z" />
+                                    </svg>
                                 </span>
                                 <span class="blob-fill__inner"><span class="blob-fill__blobs">
-                                    <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
-                                    <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
-                                </span></span>
+                                        <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
+                                        <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
+                                    </span></span>
                             </a>
                             <a href="#courses" onclick="navigateTo('courses')"
                                 class="btn-secondary blob-fill text-base py-3 px-6">
-                                <span class="blob-fill__label"><i data-lucide="book-open" class="w-5 h-5"></i> View Courses</span>
+                                <span class="blob-fill__label"><i data-lucide="book-open" class="w-5 h-5"></i> View
+                                    Courses</span>
                                 <span class="blob-fill__inner"><span class="blob-fill__blobs">
-                                    <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
-                                    <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
-                                </span></span>
+                                        <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
+                                        <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
+                                    </span></span>
                             </a>
                         </div>
                     </div>
@@ -2771,6 +2901,7 @@
             </div>
         </section>
 
+        <!-- ── 03 · SCHOOL TRUST STRIP (NEW) ──────── -->
         <!-- ── 03 · FEATURED APPLICATION SHOWCASE ──────── -->
         <section class="app-showcase-section section-base" id="student-portal" aria-labelledby="app-showcase-title">
             <div class="app-showcase-container">
@@ -2779,7 +2910,8 @@
                     <div class="app-identity-block">
                         <div class="app-identity-row">
                             <div class="app-icon-frame">
-                                <img src="img/icon.webp" alt="EnglishJibi Student Portal App Icon" width="64" height="64" loading="eager">
+                                <img src="img/icon.webp" alt="EnglishJibi Student Portal App Icon" width="64"
+                                    height="64" loading="eager">
                             </div>
                             <div class="app-title-stack">
                                 <div class="app-title-line">
@@ -2791,7 +2923,8 @@
                         </div>
                         <p class="app-description">
                             Master English grammar through 300+ structured practice sets, live student leaderboards,
-                            topic-wise video lectures, and unlockable PDF solutions — seamlessly synced across laptop and phone.
+                            topic-wise video lectures, and unlockable PDF solutions — seamlessly synced across laptop
+                            and phone.
                         </p>
                     </div>
 
@@ -2819,9 +2952,9 @@
                                     <i data-lucide="external-link" class="w-4 h-4"></i>
                                 </span>
                                 <span class="blob-fill__inner"><span class="blob-fill__blobs">
-                                    <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
-                                    <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
-                                </span></span>
+                                        <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
+                                        <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
+                                    </span></span>
                             </a>
                             <a href="practice.html" class="app-secondary-link">
                                 Try Free Practice
@@ -2844,12 +2977,9 @@
                         </div>
 
                         <div class="app-laptop-frame-wrap">
-                            <img id="app-laptop-preview"
-                                src="img/app-showcase/laptop-dashboard.webp"
+                            <img id="app-laptop-preview" src="img/app-showcase/laptop-dashboard.webp"
                                 alt="EnglishJibi Student Portal My Learning dashboard shown on a MacBook Air"
-                                width="2864" height="1646"
-                                loading="eager" decoding="async"
-                                class="app-laptop-img"
+                                width="2864" height="1646" loading="eager" decoding="async" class="app-laptop-img"
                                 onclick="openLightbox(this.src)">
                         </div>
 
@@ -2910,8 +3040,7 @@
                                         <img src="img/app-showcase/mobile-dashboard.webp"
                                             alt="EnglishJibi My Learning mobile dashboard on iPhone 15 Pro Max"
                                             width="888" height="1824" loading="eager" decoding="async"
-                                            class="app-phone-img"
-                                            onclick="openLightbox(this.src)">
+                                            class="app-phone-img" onclick="openLightbox(this.src)">
                                     </div>
                                     <figcaption class="app-phone-caption">My Learning</figcaption>
                                 </figure>
@@ -2921,8 +3050,7 @@
                                         <img src="img/app-showcase/mobile-grammar-topics.webp"
                                             alt="EnglishJibi Grammar practice topics including Tenses, Subject-Verb Agreement, Prepositions, and Articles on iPhone 15 Pro Max"
                                             width="888" height="1824" loading="eager" decoding="async"
-                                            class="app-phone-img"
-                                            onclick="openLightbox(this.src)">
+                                            class="app-phone-img" onclick="openLightbox(this.src)">
                                     </div>
                                     <figcaption class="app-phone-caption">Grammar Topics</figcaption>
                                 </figure>
@@ -2932,8 +3060,7 @@
                                         <img src="img/app-showcase/mobile-cbse-hub.webp"
                                             alt="EnglishJibi CBSE Board Preparation Hub for Class 10 and Class 9 on iPhone 15 Pro Max"
                                             width="888" height="1824" loading="eager" decoding="async"
-                                            class="app-phone-img"
-                                            onclick="openLightbox(this.src)">
+                                            class="app-phone-img" onclick="openLightbox(this.src)">
                                     </div>
                                     <figcaption class="app-phone-caption">CBSE Board Hub</figcaption>
                                 </figure>
@@ -2943,8 +3070,7 @@
                                         <img src="img/app-showcase/mobile-grammar-hub.webp"
                                             alt="EnglishJibi Grammar Hub core topics and student rank tracker on iPhone 15 Pro Max"
                                             width="888" height="1824" loading="eager" decoding="async"
-                                            class="app-phone-img"
-                                            onclick="openLightbox(this.src)">
+                                            class="app-phone-img" onclick="openLightbox(this.src)">
                                     </div>
                                     <figcaption class="app-phone-caption">Grammar Hub</figcaption>
                                 </figure>
@@ -2952,18 +3078,26 @@
                         </div>
 
                         <div class="app-mobile-pager">
-                            <div class="app-pager-dots" id="app-mobile-dots" role="tablist" aria-label="Mobile preview position">
-                                <button type="button" class="app-pager-dot active" data-slide-index="0" aria-label="Show My Learning mobile preview" aria-selected="true"></button>
-                                <button type="button" class="app-pager-dot" data-slide-index="1" aria-label="Show Grammar Topics mobile preview" aria-selected="false"></button>
-                                <button type="button" class="app-pager-dot" data-slide-index="2" aria-label="Show CBSE Board Hub mobile preview" aria-selected="false"></button>
-                                <button type="button" class="app-pager-dot" data-slide-index="3" aria-label="Show Grammar Hub mobile preview" aria-selected="false"></button>
+                            <div class="app-pager-dots" id="app-mobile-dots" role="tablist"
+                                aria-label="Mobile preview position">
+                                <button type="button" class="app-pager-dot active" data-slide-index="0"
+                                    aria-label="Show My Learning mobile preview" aria-selected="true"></button>
+                                <button type="button" class="app-pager-dot" data-slide-index="1"
+                                    aria-label="Show Grammar Topics mobile preview" aria-selected="false"></button>
+                                <button type="button" class="app-pager-dot" data-slide-index="2"
+                                    aria-label="Show CBSE Board Hub mobile preview" aria-selected="false"></button>
+                                <button type="button" class="app-pager-dot" data-slide-index="3"
+                                    aria-label="Show Grammar Hub mobile preview" aria-selected="false"></button>
                             </div>
                             <div class="app-pager-arrows">
-                                <span class="text-xs font-semibold mr-1 hidden lg:inline" id="app-desktop-mobile-label" style="color: var(--text-muted);">1–2 of 4 · Mobile</span>
-                                <button type="button" class="app-pager-btn" id="app-mobile-prev" aria-label="Previous mobile screenshots" disabled>
+                                <span class="text-xs font-semibold mr-1 hidden lg:inline" id="app-desktop-mobile-label"
+                                    style="color: var(--text-muted);">1–2 of 4 · Mobile</span>
+                                <button type="button" class="app-pager-btn" id="app-mobile-prev"
+                                    aria-label="Previous mobile screenshots" disabled>
                                     <i data-lucide="chevron-left" class="w-4 h-4"></i>
                                 </button>
-                                <button type="button" class="app-pager-btn" id="app-mobile-next" aria-label="Next mobile screenshots">
+                                <button type="button" class="app-pager-btn" id="app-mobile-next"
+                                    aria-label="Next mobile screenshots">
                                     <i data-lucide="chevron-right" class="w-4 h-4"></i>
                                 </button>
                             </div>
@@ -3091,11 +3225,15 @@
                 </div>
                 <div class="text-center mt-10 reveal-on-scroll">
                     <a href="#courses" onclick="navigateTo('courses')" class="btn-primary blob-fill">
-                        <span class="blob-fill__label">View All Classes <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="w-3.5 h-3.5 inline-block fill-current ml-1 align-baseline"><path d="M439.1 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L371.2 256 233.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160zm-352 160l160-160c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L179.2 256 41.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0z"/></svg></span>
+                        <span class="blob-fill__label">View All Classes <svg xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 448 512" class="w-3.5 h-3.5 inline-block fill-current ml-1 align-baseline">
+                                <path
+                                    d="M439.1 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L371.2 256 233.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160zm-352 160l160-160c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L179.2 256 41.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0z" />
+                            </svg></span>
                         <span class="blob-fill__inner"><span class="blob-fill__blobs">
-                            <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
-                            <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
-                        </span></span>
+                                <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
+                                <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
+                            </span></span>
                     </a>
                 </div>
             </div>
@@ -3133,12 +3271,16 @@
                 </div>
 
                 <!-- Right Column: Desktop Video Shielded Container (lg+) -->
-                <div class="hidden lg:flex lg:col-span-6 bg-[#113A5B] relative items-center justify-center w-full lg:min-h-full overflow-hidden select-none" oncontextmenu="return false;">
+                <div class="hidden lg:flex lg:col-span-6 bg-[#113A5B] relative items-center justify-center w-full lg:min-h-full overflow-hidden select-none"
+                    oncontextmenu="return false;">
                     <!-- Transparent Protective Shield Overlay (blocks video extension hover overlays like << 1.00 >>) -->
-                    <div class="absolute inset-0 z-30 bg-transparent pointer-events-auto" oncontextmenu="return false;"></div>
+                    <div class="absolute inset-0 z-30 bg-transparent pointer-events-auto" oncontextmenu="return false;">
+                    </div>
 
-                    <video src="img/founder-video-desktop.mp4" id="founder-video-desktop" muted playsinline preload="none" aria-hidden="true" tabindex="-1"
-                        class="w-full h-full lg:min-h-full object-cover pointer-events-none select-none" style="pointer-events: none !important;"></video>
+                    <video src="img/founder-video-desktop.mp4" id="founder-video-desktop" muted playsinline
+                        preload="none" aria-hidden="true" tabindex="-1"
+                        class="w-full h-full lg:min-h-full object-cover pointer-events-none select-none"
+                        style="pointer-events: none !important;"></video>
                 </div>
             </div>
         </section>
@@ -3148,8 +3290,9 @@
             <!-- Transparent Protective Shield Overlay -->
             <div class="absolute inset-0 z-30 bg-transparent pointer-events-auto" oncontextmenu="return false;"></div>
 
-            <video src="img/founder-video-mobile.mp4" id="founder-video-mobile" muted playsinline preload="none" aria-hidden="true" tabindex="-1"
-                class="w-full h-auto pointer-events-none select-none" style="pointer-events: none !important;"></video>
+            <video src="img/founder-video-mobile.mp4" id="founder-video-mobile" muted playsinline preload="none"
+                aria-hidden="true" tabindex="-1" class="w-full h-auto pointer-events-none select-none"
+                style="pointer-events: none !important;"></video>
         </div>
 
         <!-- ── 08 · TESTIMONIALS (NEW) ────────────── -->
@@ -3228,11 +3371,15 @@
                 <div class="text-center mt-8 reveal-on-scroll">
                     <a href="https://www.youtube.com/channel/UCpPk-QX_mwHGKEyv-WAbHrQ" target="_blank" rel="noopener"
                         class="btn-primary blob-fill">
-                        <span class="blob-fill__label">View Channel <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="w-3.5 h-3.5 inline-block fill-current ml-1 align-baseline"><path d="M439.1 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L371.2 256 233.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160zm-352 160l160-160c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L179.2 256 41.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0z"/></svg></span>
+                        <span class="blob-fill__label">View Channel <svg xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 448 512" class="w-3.5 h-3.5 inline-block fill-current ml-1 align-baseline">
+                                <path
+                                    d="M439.1 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L371.2 256 233.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160zm-352 160l160-160c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L179.2 256 41.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0z" />
+                            </svg></span>
                         <span class="blob-fill__inner"><span class="blob-fill__blobs">
-                            <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
-                            <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
-                        </span></span>
+                                <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
+                                <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
+                            </span></span>
                     </a>
                 </div>
             </div>
@@ -3260,39 +3407,57 @@
                             <span class="badge badge-royal mb-3">Course · 4 lessons</span>
                             <h3 class="type-h3 mb-2">Conditional Sentences: Masterclass</h3>
                             <p class="text-sm" style="color: var(--text-muted);">Chiranjibi Sir</p>
-                            <p class="text-sm font-semibold mt-3 inline-flex items-center gap-1.5" style="color: var(--brand-royal);"><span>View Full Course</span> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="w-3.5 h-3.5 fill-current shrink-0"><path d="M439.1 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L371.2 256 233.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160zm-352 160l160-160c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L179.2 256 41.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0z"/></svg></p>
+                            <p class="text-sm font-semibold mt-3 inline-flex items-center gap-1.5"
+                                style="color: var(--brand-royal);"><span>View Full Course</span> <svg
+                                    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"
+                                    class="w-3.5 h-3.5 fill-current shrink-0">
+                                    <path
+                                        d="M439.1 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L371.2 256 233.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160zm-352 160l160-160c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L179.2 256 41.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0z" />
+                                </svg></p>
                         </div>
                     </a>
                     <!-- Course Card 2 -->
                     <a href="https://youtu.be/mI4gZ2qY7wE" target="_blank" rel="noopener"
                         class="ink-card overflow-hidden block no-underline group">
                         <div class="aspect-video overflow-hidden">
-                            <img src="yt/img-2.webp" alt="Complete Verb Course"
-                                class="w-full h-full object-cover" loading="lazy">
+                            <img src="yt/img-2.webp" alt="Complete Verb Course" class="w-full h-full object-cover"
+                                loading="lazy">
                         </div>
                         <div class="p-5">
                             <span class="badge badge-royal mb-3">Course · 3 lessons</span>
                             <h3 class="type-h3 mb-2">Complete Verb Course: Basic to Advanced</h3>
                             <p class="text-sm" style="color: var(--text-muted);">Chiranjibi Sir</p>
-                            <p class="text-sm font-semibold mt-3 inline-flex items-center gap-1.5" style="color: var(--brand-royal);"><span>View Full Course</span> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="w-3.5 h-3.5 fill-current shrink-0"><path d="M439.1 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L371.2 256 233.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160zm-352 160l160-160c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L179.2 256 41.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0z"/></svg></p>
+                            <p class="text-sm font-semibold mt-3 inline-flex items-center gap-1.5"
+                                style="color: var(--brand-royal);"><span>View Full Course</span> <svg
+                                    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"
+                                    class="w-3.5 h-3.5 fill-current shrink-0">
+                                    <path
+                                        d="M439.1 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L371.2 256 233.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160zm-352 160l160-160c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L179.2 256 41.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0z" />
+                                </svg></p>
                         </div>
                     </a>
                 </div>
                 <div class="flex flex-wrap justify-center gap-4 mt-10 reveal-on-scroll">
                     <a href="https://www.youtube.com/channel/UCpPk-QX_mwHGKEyv-WAbHrQ" target="_blank" rel="noopener"
                         class="btn-primary blob-fill">
-                        <span class="blob-fill__label"><i data-lucide="youtube" class="w-4 h-4"></i> Visit YouTube Channel</span>
+                        <span class="blob-fill__label"><i data-lucide="youtube" class="w-4 h-4"></i> Visit YouTube
+                            Channel</span>
                         <span class="blob-fill__inner"><span class="blob-fill__blobs">
-                            <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
-                            <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
-                        </span></span>
+                                <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
+                                <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
+                            </span></span>
                     </a>
                     <a href="#admission" onclick="navigateTo('admission')" class="btn-secondary blob-fill">
-                        <span class="blob-fill__label">Enroll for Offline Classes <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="w-3.5 h-3.5 inline-block fill-current ml-1 align-baseline"><path d="M439.1 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L371.2 256 233.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160zm-352 160l160-160c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L179.2 256 41.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0z"/></svg></span>
+                        <span class="blob-fill__label">Enroll for Offline Classes <svg
+                                xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"
+                                class="w-3.5 h-3.5 inline-block fill-current ml-1 align-baseline">
+                                <path
+                                    d="M439.1 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L371.2 256 233.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160zm-352 160l160-160c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L179.2 256 41.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0z" />
+                            </svg></span>
                         <span class="blob-fill__inner"><span class="blob-fill__blobs">
-                            <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
-                            <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
-                        </span></span>
+                                <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
+                                <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
+                            </span></span>
                     </a>
                 </div>
             </div>
@@ -3321,7 +3486,12 @@
                         <h3 class="type-h3 mb-2">Telegram Group</h3>
                         <p class="text-sm mb-4" style="color: var(--text-muted);">Get free PDFs, grammar notes, question
                             papers & weekly tests.</p>
-                        <span class="text-sm font-semibold inline-flex items-center gap-1.5" style="color: #0088CC;"><span>Join Now</span> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="w-3.5 h-3.5 fill-current shrink-0"><path d="M439.1 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L371.2 256 233.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160zm-352 160l160-160c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L179.2 256 41.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0z"/></svg></span>
+                        <span class="text-sm font-semibold inline-flex items-center gap-1.5"
+                            style="color: #0088CC;"><span>Join Now</span> <svg xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 448 512" class="w-3.5 h-3.5 fill-current shrink-0">
+                                <path
+                                    d="M439.1 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L371.2 256 233.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160zm-352 160l160-160c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L179.2 256 41.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0z" />
+                            </svg></span>
                     </a>
                     <!-- Facebook -->
                     <a href="https://www.facebook.com/Englishwithchiranjibisir" target="_blank" rel="noopener"
@@ -3333,7 +3503,12 @@
                         <h3 class="type-h3 mb-2">Facebook Page</h3>
                         <p class="text-sm mb-4" style="color: var(--text-muted);">Follow us for daily updates, live
                             sessions, and announcements.</p>
-                        <span class="text-sm font-semibold inline-flex items-center gap-1.5" style="color: #1877F2;"><span>Follow Page</span> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="w-3.5 h-3.5 fill-current shrink-0"><path d="M439.1 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L371.2 256 233.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160zm-352 160l160-160c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L179.2 256 41.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0z"/></svg></span>
+                        <span class="text-sm font-semibold inline-flex items-center gap-1.5"
+                            style="color: #1877F2;"><span>Follow Page</span> <svg xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 448 512" class="w-3.5 h-3.5 fill-current shrink-0">
+                                <path
+                                    d="M439.1 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L371.2 256 233.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160zm-352 160l160-160c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L179.2 256 41.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0z" />
+                            </svg></span>
                     </a>
                     <!-- Instagram -->
                     <a href="https://www.instagram.com/chiranjibi4848" target="_blank" rel="noopener"
@@ -3345,7 +3520,12 @@
                         <h3 class="type-h3 mb-2">Instagram</h3>
                         <p class="text-sm mb-4" style="color: var(--text-muted);">Check out our latest reels, student
                             success stories, and tips.</p>
-                        <span class="text-sm font-semibold inline-flex items-center gap-1.5" style="color: #E1306C;"><span>Follow Us</span> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="w-3.5 h-3.5 fill-current shrink-0"><path d="M439.1 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L371.2 256 233.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160zm-352 160l160-160c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L179.2 256 41.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0z"/></svg></span>
+                        <span class="text-sm font-semibold inline-flex items-center gap-1.5"
+                            style="color: #E1306C;"><span>Follow Us</span> <svg xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 448 512" class="w-3.5 h-3.5 fill-current shrink-0">
+                                <path
+                                    d="M439.1 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L371.2 256 233.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160zm-352 160l160-160c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L179.2 256 41.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0z" />
+                            </svg></span>
                     </a>
                 </div>
             </div>
@@ -3364,19 +3544,23 @@
                 <div class="flex flex-wrap justify-center gap-4">
                     <a href="#admission" onclick="navigateTo('admission')" class="btn-gold blob-fill">
                         <span class="blob-fill__label">Enroll Now
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="w-3.5 h-3.5 fill-current shrink-0 inline-block align-middle relative -top-[1px]"><path d="M439.1 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L371.2 256 233.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160zm-352 160l160-160c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L179.2 256 41.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0z"/></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"
+                                class="w-3.5 h-3.5 fill-current shrink-0 inline-block align-middle relative -top-[1px]">
+                                <path
+                                    d="M439.1 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L371.2 256 233.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160zm-352 160l160-160c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L179.2 256 41.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0z" />
+                            </svg>
                         </span>
                         <span class="blob-fill__inner"><span class="blob-fill__blobs">
-                            <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
-                            <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
-                        </span></span>
+                                <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
+                                <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
+                            </span></span>
                     </a>
                     <a href="#contact" onclick="navigateTo('contact')" class="btn-ghost-light blob-fill">
                         <span class="blob-fill__label">Get in Touch</span>
                         <span class="blob-fill__inner"><span class="blob-fill__blobs">
-                            <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
-                            <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
-                        </span></span>
+                                <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
+                                <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
+                            </span></span>
                     </a>
                 </div>
             </div>
@@ -3461,12 +3645,15 @@
                 </div>
 
                 <!-- Right Column: Desktop Video Shielded Container (lg+) -->
-                <div class="hidden lg:flex lg:col-span-6 bg-[#113A5B] relative items-center justify-center w-full lg:min-h-full overflow-hidden select-none" oncontextmenu="return false;">
+                <div class="hidden lg:flex lg:col-span-6 bg-[#113A5B] relative items-center justify-center w-full lg:min-h-full overflow-hidden select-none"
+                    oncontextmenu="return false;">
                     <!-- Transparent Protective Shield Overlay (blocks video extension hover overlays like << 1.00 >>) -->
-                    <div class="absolute inset-0 z-30 bg-transparent pointer-events-auto" oncontextmenu="return false;"></div>
+                    <div class="absolute inset-0 z-30 bg-transparent pointer-events-auto" oncontextmenu="return false;">
+                    </div>
 
-                    <video src="img/founder-video-desktop.mp4" autoplay muted playsinline loop aria-hidden="true" tabindex="-1"
-                        class="w-full h-full lg:min-h-full object-cover pointer-events-none select-none" style="pointer-events: none !important;"></video>
+                    <video src="img/founder-video-desktop.mp4" autoplay muted playsinline loop aria-hidden="true"
+                        tabindex="-1" class="w-full h-full lg:min-h-full object-cover pointer-events-none select-none"
+                        style="pointer-events: none !important;"></video>
                 </div>
             </div>
         </section>
@@ -3492,8 +3679,7 @@
                     <!-- Subham -->
                     <div class="ink-card team-card text-center reveal-on-scroll">
                         <div class="team-avatar-container">
-                            <img src="img/team-subham.jpg" alt="Subham K. Mallick"
-                                class="team-avatar" loading="lazy">
+                            <img src="img/team-subham.jpg" alt="Subham K. Mallick" class="team-avatar" loading="lazy">
                         </div>
                         <h3 class="type-h3 mb-1">Subham K. Mallick</h3>
                         <span class="role-badge">Manager & Digital Ops</span>
@@ -3503,8 +3689,7 @@
                     <!-- Anu Ma'am -->
                     <div class="ink-card team-card text-center reveal-on-scroll">
                         <div class="team-avatar-container">
-                            <img src="img/team-mam.webp" alt="Anu Ma'am"
-                                class="team-avatar" loading="lazy">
+                            <img src="img/team-mam.webp" alt="Anu Ma'am" class="team-avatar" loading="lazy">
                         </div>
                         <h3 class="type-h3 mb-1">Anu Ma'am</h3>
                         <span class="role-badge">Additional Teacher</span>
@@ -3514,8 +3699,7 @@
                     <!-- Ratan Sir -->
                     <div class="ink-card team-card text-center reveal-on-scroll">
                         <div class="team-avatar-container">
-                            <img src="img/team-Ratan-Sir.webp" alt="Ratan Sarkar"
-                                class="team-avatar" loading="lazy">
+                            <img src="img/team-Ratan-Sir.webp" alt="Ratan Sarkar" class="team-avatar" loading="lazy">
                         </div>
                         <h3 class="type-h3 mb-1">Ratan Sarkar</h3>
                         <span class="role-badge">Additional Teacher</span>
@@ -3713,7 +3897,13 @@
                             <h3 class="type-h3 mb-1 text-sm">Singular vs Plural Verb – Quick Rules</h3>
                             <p class="text-xs mb-2" style="color: var(--text-muted);">Essential grammar rules for
                                 beginners.</p>
-                            <span class="text-xs font-semibold inline-flex items-center gap-1.5" style="color: var(--brand-royal);"><span>Watch on YouTube</span> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="w-3.5 h-3.5 fill-current shrink-0"><path d="M439.1 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L371.2 256 233.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160zm-352 160l160-160c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L179.2 256 41.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0z"/></svg></span>
+                            <span class="text-xs font-semibold inline-flex items-center gap-1.5"
+                                style="color: var(--brand-royal);"><span>Watch on YouTube</span> <svg
+                                    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"
+                                    class="w-3.5 h-3.5 fill-current shrink-0">
+                                    <path
+                                        d="M439.1 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L371.2 256 233.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160zm-352 160l160-160c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L179.2 256 41.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0z" />
+                                </svg></span>
                         </div>
                     </a>
                     <a href="https://youtu.be/F7nxRx2H_sA" target="_blank" rel="noopener"
@@ -3725,7 +3915,13 @@
                             <h3 class="type-h3 mb-1 text-sm">Subject–Verb Agreement – Practice Series</h3>
                             <p class="text-xs mb-2" style="color: var(--text-muted);">Improve your pronunciation and
                                 fluency.</p>
-                            <span class="text-xs font-semibold inline-flex items-center gap-1.5" style="color: var(--brand-royal);"><span>Watch on YouTube</span> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="w-3.5 h-3.5 fill-current shrink-0"><path d="M439.1 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L371.2 256 233.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160zm-352 160l160-160c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L179.2 256 41.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0z"/></svg></span>
+                            <span class="text-xs font-semibold inline-flex items-center gap-1.5"
+                                style="color: var(--brand-royal);"><span>Watch on YouTube</span> <svg
+                                    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"
+                                    class="w-3.5 h-3.5 fill-current shrink-0">
+                                    <path
+                                        d="M439.1 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L371.2 256 233.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160zm-352 160l160-160c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L179.2 256 41.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0z" />
+                                </svg></span>
                         </div>
                     </a>
                     <a href="https://youtu.be/gl2-HffHdlU" target="_blank" rel="noopener"
@@ -3737,7 +3933,13 @@
                             <h3 class="type-h3 mb-1 text-sm">Main Verb vs Helping Verb – Explained</h3>
                             <p class="text-xs mb-2" style="color: var(--text-muted);">Strategies to score high in
                                 English exams.</p>
-                            <span class="text-xs font-semibold inline-flex items-center gap-1.5" style="color: var(--brand-royal);"><span>Watch on YouTube</span> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="w-3.5 h-3.5 fill-current shrink-0"><path d="M439.1 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L371.2 256 233.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160zm-352 160l160-160c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L179.2 256 41.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0z"/></svg></span>
+                            <span class="text-xs font-semibold inline-flex items-center gap-1.5"
+                                style="color: var(--brand-royal);"><span>Watch on YouTube</span> <svg
+                                    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"
+                                    class="w-3.5 h-3.5 fill-current shrink-0">
+                                    <path
+                                        d="M439.1 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L371.2 256 233.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160zm-352 160l160-160c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L179.2 256 41.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0z" />
+                                </svg></span>
                         </div>
                     </a>
                 </div>
@@ -3753,27 +3955,34 @@
         <!-- Flagship Hero -->
         <section class="page-hero">
             <div class="max-w-6xl mx-auto px-4 text-center reveal-on-scroll">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-amber-400/30 bg-amber-400/10 mb-4">
+                <div
+                    class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-amber-400/30 bg-amber-400/10 mb-4">
                     <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-                    <span class="text-xs font-bold tracking-widest text-amber-300 uppercase">Admissions Open 2024–2025</span>
+                    <span class="text-xs font-bold tracking-widest text-amber-300 uppercase">Admissions Open
+                        2024–2025</span>
                 </div>
                 <h1 class="type-hero">Enroll at ENGLISHJIBI Classes</h1>
                 <p class="mt-4 text-base max-w-2xl mx-auto leading-relaxed" style="color: var(--text-on-navy-muted);">
-                    Transforming English Grammar, Literature & Spoken Fluency for Classes 2 to 10 in Bhubaneswar. Build confidence, master NCERT syllabus, and excel in exams with Chiranjibi Sir.
+                    Transforming English Grammar, Literature & Spoken Fluency for Classes 2 to 10 in Bhubaneswar. Build
+                    confidence, master NCERT syllabus, and excel in exams with Chiranjibi Sir.
                 </p>
 
                 <!-- Value Badges Strip -->
                 <div class="flex flex-wrap justify-center items-center gap-3 md:gap-6 mt-8">
-                    <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold text-white bg-white/10 border border-white/15 shadow-sm">
+                    <span
+                        class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold text-white bg-white/10 border border-white/15 shadow-sm">
                         <i data-lucide="award" class="w-4 h-4 text-amber-300"></i> 11+ Yrs Master Educator
                     </span>
-                    <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold text-white bg-white/10 border border-white/15 shadow-sm">
+                    <span
+                        class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold text-white bg-white/10 border border-white/15 shadow-sm">
                         <i data-lucide="users" class="w-4 h-4 text-amber-300"></i> Small Batches (Max 15–20)
                     </span>
-                    <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold text-white bg-white/10 border border-white/15 shadow-sm">
+                    <span
+                        class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold text-white bg-white/10 border border-white/15 shadow-sm">
                         <i data-lucide="book-open" class="w-4 h-4 text-amber-300"></i> NCERT & CBSE Aligned
                     </span>
-                    <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold text-white bg-white/10 border border-white/15 shadow-sm">
+                    <span
+                        class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold text-white bg-white/10 border border-white/15 shadow-sm">
                         <i data-lucide="map-pin" class="w-4 h-4 text-amber-300"></i> Sailashree Vihar Center
                     </span>
                 </div>
@@ -3783,13 +3992,14 @@
         <!-- Main Form & Interactive Hub -->
         <section class="section-base">
             <div class="max-w-6xl mx-auto px-4">
-                
+
                 <!-- Quick Class Selector Banner -->
                 <div class="mb-10 reveal-on-scroll">
                     <div class="text-center mb-6">
                         <span class="eyebrow">Select Class</span>
                         <h2 class="type-h2 text-2xl">Step 1: Choose Your Student's Class</h2>
-                        <p class="text-sm mt-1" style="color: var(--text-muted);">Click a class to auto-fill the form and preview batch details below.</p>
+                        <p class="text-sm mt-1" style="color: var(--text-muted);">Click a class to auto-fill the form
+                            and preview batch details below.</p>
                     </div>
 
                     <div class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-3" id="enrollment-class-grid">
@@ -3836,7 +4046,8 @@
                             <span class="text-[0.75rem] text-red-600 font-semibold block mt-1">🔥 3 Slots Left</span>
                         </div>
                         <!-- Class 9 -->
-                        <div class="class-select-card text-center selected" onclick="selectClassForAdmission('Class 9', this)">
+                        <div class="class-select-card text-center selected"
+                            onclick="selectClassForAdmission('Class 9', this)">
                             <span class="block text-xs font-bold uppercase tracking-wider text-muted">High</span>
                             <span class="block text-lg font-bold text-heading mt-0.5">Class 9</span>
                             <span class="text-[0.75rem] text-amber-600 font-semibold block mt-1">● Popular</span>
@@ -3851,12 +4062,13 @@
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-                    
+
                     <!-- Left 7 cols: Detailed Enrollment Form -->
                     <div class="lg:col-span-7 reveal-on-scroll flex flex-col">
                         <div class="ink-card p-6 md:p-8 h-full flex flex-col justify-between">
                             <div>
-                                <div class="flex items-center justify-between border-b pb-4 mb-6" style="border-color: var(--border-default);">
+                                <div class="flex items-center justify-between border-b pb-4 mb-6"
+                                    style="border-color: var(--border-default);">
                                     <div>
                                         <span class="eyebrow mb-1">Step 2 of 3</span>
                                         <h2 class="type-h2 text-2xl flex items-center gap-2">
@@ -3869,9 +4081,11 @@
 
                                 <form id="admission-form" onsubmit="return false;">
                                     <!-- Honeypot -->
-                                    <input type="text" name="honeypot" style="display:none;" tabindex="-1" autocomplete="off">
+                                    <input type="text" name="honeypot" style="display:none;" tabindex="-1"
+                                        autocomplete="off">
 
-                                    <p class="text-xs font-bold uppercase tracking-wider mb-4 flex items-center gap-1.5" style="color: var(--text-gold);">
+                                    <p class="text-xs font-bold uppercase tracking-wider mb-4 flex items-center gap-1.5"
+                                        style="color: var(--text-gold);">
                                         <i data-lucide="user" class="w-4 h-4"></i> Student & Parent Information
                                     </p>
 
@@ -3879,11 +4093,13 @@
                                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
                                         <div>
                                             <label class="form-label">Student Name *</label>
-                                            <input type="text" name="studentName" class="form-input" placeholder="Full Student Name" required>
+                                            <input type="text" name="studentName" class="form-input"
+                                                placeholder="Full Student Name" required>
                                         </div>
                                         <div>
                                             <label class="form-label">Parent Name *</label>
-                                            <input type="text" name="parentName" class="form-input" placeholder="Parent / Guardian Name" required>
+                                            <input type="text" name="parentName" class="form-input"
+                                                placeholder="Parent / Guardian Name" required>
                                         </div>
                                     </div>
 
@@ -3891,15 +4107,18 @@
                                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
                                         <div>
                                             <label class="form-label">Phone Number *</label>
-                                            <input type="tel" name="phoneNumber" id="enrollment-phone-input" class="form-input" placeholder="+91 98765 43210" required>
+                                            <input type="tel" name="phoneNumber" id="enrollment-phone-input"
+                                                class="form-input" placeholder="+91 98765 43210" required>
                                         </div>
                                         <div>
                                             <label class="form-label">Email</label>
-                                            <input type="email" name="email" class="form-input" placeholder="email@example.com">
+                                            <input type="email" name="email" class="form-input"
+                                                placeholder="email@example.com">
                                         </div>
                                     </div>
 
-                                    <p class="text-xs font-bold uppercase tracking-wider mb-4 flex items-center gap-1.5 mt-6" style="color: var(--text-gold);">
+                                    <p class="text-xs font-bold uppercase tracking-wider mb-4 flex items-center gap-1.5 mt-6"
+                                        style="color: var(--text-gold);">
                                         <i data-lucide="book-open" class="w-4 h-4"></i> Academic Details
                                     </p>
 
@@ -3907,7 +4126,8 @@
                                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
                                         <div>
                                             <label class="form-label">Current Class *</label>
-                                            <select name="currentClass" id="enrollment-class-select" class="form-select" required onchange="onClassSelectChange(this.value)">
+                                            <select name="currentClass" id="enrollment-class-select" class="form-select"
+                                                required onchange="onClassSelectChange(this.value)">
                                                 <option value="">Select Class</option>
                                                 <option value="Class 2">Class 2</option>
                                                 <option value="Class 3">Class 3</option>
@@ -3922,39 +4142,62 @@
                                         </div>
                                         <div>
                                             <label class="form-label">School Name *</label>
-                                            <input type="text" name="school" id="enrollment-school-input" class="form-input" placeholder="School Name" required>
+                                            <input type="text" name="school" id="enrollment-school-input"
+                                                class="form-input" placeholder="School Name" required>
                                         </div>
                                     </div>
 
                                     <!-- School Quick-Select Badges -->
                                     <div class="mb-8">
-                                        <label class="form-label text-xs font-normal text-muted mb-2">Popular Bhubaneswar schools:</label>
+                                        <label class="form-label text-xs font-normal text-muted mb-2">Popular
+                                            Bhubaneswar schools:</label>
                                         <div class="flex flex-wrap gap-2">
-                                            <span class="school-tag-pill" onclick="selectSchoolTag('DAV Public School', this)">DAV Public</span>
-                                            <span class="school-tag-pill" onclick="selectSchoolTag('ODM Public School', this)">ODM Public</span>
-                                            <span class="school-tag-pill" onclick="selectSchoolTag('DPS Bhubaneswar', this)">DPS Bhubaneswar</span>
-                                            <span class="school-tag-pill" onclick="selectSchoolTag('SAI International', this)">SAI International</span>
-                                            <span class="school-tag-pill" onclick="selectSchoolTag('Narayana School', this)">Narayana School</span>
-                                            <span class="school-tag-pill" onclick="selectSchoolTag('KIIT International', this)">KIIT International</span>
+                                            <span class="school-tag-pill"
+                                                onclick="selectSchoolTag('DAV Public School', this)">DAV Public</span>
+                                            <span class="school-tag-pill"
+                                                onclick="selectSchoolTag('ODM Public School', this)">ODM Public</span>
+                                            <span class="school-tag-pill"
+                                                onclick="selectSchoolTag('DPS Bhubaneswar', this)">DPS
+                                                Bhubaneswar</span>
+                                            <span class="school-tag-pill"
+                                                onclick="selectSchoolTag('SAI International', this)">SAI
+                                                International</span>
+                                            <span class="school-tag-pill"
+                                                onclick="selectSchoolTag('Narayana School', this)">Narayana
+                                                School</span>
+                                            <span class="school-tag-pill"
+                                                onclick="selectSchoolTag('KIIT International', this)">KIIT
+                                                International</span>
                                         </div>
                                     </div>
 
                                     <!-- Submit Button -->
                                     <div class="mt-6">
-                                        <button type="submit" id="admission-submit-btn" class="btn-primary blob-fill w-full justify-center py-3.5 text-base">
+                                        <button type="submit" id="admission-submit-btn"
+                                            class="btn-primary blob-fill w-full justify-center py-3.5 text-base">
                                             <span class="blob-fill__label">
-                                                <span class="btn-text flex items-center justify-center gap-2">Submit Enrollment Enquiry <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="w-3.5 h-3.5 inline-block fill-current ml-1 align-baseline"><path d="M439.1 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L371.2 256 233.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160zm-352 160l160-160c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L179.2 256 41.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0z"/></svg></span>
+                                                <span class="btn-text flex items-center justify-center gap-2">Submit
+                                                    Enrollment Enquiry <svg xmlns="http://www.w3.org/2000/svg"
+                                                        viewBox="0 0 448 512"
+                                                        class="w-3.5 h-3.5 inline-block fill-current ml-1 align-baseline">
+                                                        <path
+                                                            d="M439.1 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L371.2 256 233.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160zm-352 160l160-160c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L179.2 256 41.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0z" />
+                                                    </svg></span>
                                                 <span class="btn-spinner hidden">
                                                     <svg class="animate-spin w-5 h-5 text-white" viewBox="0 0 24 24">
-                                                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none" opacity="0.3"></circle>
-                                                        <path d="M12 2a10 10 0 0 1 10 10" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"></path>
+                                                        <circle cx="12" cy="12" r="10" stroke="currentColor"
+                                                            stroke-width="3" fill="none" opacity="0.3"></circle>
+                                                        <path d="M12 2a10 10 0 0 1 10 10" stroke="currentColor"
+                                                            stroke-width="3" fill="none" stroke-linecap="round"></path>
                                                     </svg>
                                                 </span>
                                             </span>
                                             <span class="blob-fill__inner"><span class="blob-fill__blobs">
-                                                <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
-                                                <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
-                                            </span></span>
+                                                    <span class="blob-fill__blob"></span><span
+                                                        class="blob-fill__blob"></span>
+                                                    <span class="blob-fill__blob"></span><span
+                                                        class="blob-fill__blob"></span>
+                                                </span></span>
                                         </button>
                                     </div>
                                     <div id="admission-form-feedback" class="mt-3"></div>
@@ -3965,59 +4208,76 @@
 
                     <!-- Right 5 cols: Live Summary Sidebar Card -->
                     <div class="lg:col-span-5 reveal-on-scroll flex flex-col">
-                        
+
                         <!-- Summary Card -->
-                        <div class="summary-card-highlight p-6 md:p-7 rounded-2xl text-white h-full flex flex-col justify-between">
+                        <div
+                            class="summary-card-highlight p-6 md:p-7 rounded-2xl text-white h-full flex flex-col justify-between">
                             <div>
-                                <div class="flex items-center justify-between border-b pb-4 mb-5" style="border-color: rgba(255,255,255,0.15);">
+                                <div class="flex items-center justify-between border-b pb-4 mb-5"
+                                    style="border-color: rgba(255,255,255,0.15);">
                                     <div>
-                                        <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Selected Course Summary</span>
-                                        <h3 class="font-heading text-xl font-bold text-white mt-1" id="summary-class-title">Class 9 NCERT & Communicative</h3>
+                                        <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Selected
+                                            Course Summary</span>
+                                        <h3 class="font-heading text-xl font-bold text-white mt-1"
+                                            id="summary-class-title">Class 9 NCERT & Communicative</h3>
                                     </div>
-                                    <span class="badge text-[0.75rem]" id="summary-class-badge" style="background: rgba(242,175,19,0.2); color: #F2AF13;">Group G</span>
+                                    <span class="badge text-[0.75rem]" id="summary-class-badge"
+                                        style="background: rgba(242,175,19,0.2); color: #F2AF13;">Group G</span>
                                 </div>
 
                                 <div class="space-y-4 mb-6 text-sm" style="color: var(--text-on-navy-muted);">
                                     <div class="flex items-center justify-between">
-                                        <span class="flex items-center gap-2"><i data-lucide="user-check" class="w-4 h-4 text-amber-300"></i> Faculty:</span>
+                                        <span class="flex items-center gap-2"><i data-lucide="user-check"
+                                                class="w-4 h-4 text-amber-300"></i> Faculty:</span>
                                         <span class="font-semibold text-white">Chiranjibi Sir (11+ Yrs)</span>
                                     </div>
                                     <div class="flex items-center justify-between">
-                                        <span class="flex items-center gap-2"><i data-lucide="users" class="w-4 h-4 text-amber-300"></i> Batch Capacity:</span>
+                                        <span class="flex items-center gap-2"><i data-lucide="users"
+                                                class="w-4 h-4 text-amber-300"></i> Batch Capacity:</span>
                                         <span class="font-semibold text-white">15-20 Students Max</span>
                                     </div>
                                     <div class="flex items-center justify-between">
-                                        <span class="flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4 text-amber-300"></i> Preferred Timing:</span>
-                                        <span class="font-semibold text-white" id="summary-timing-text">Evening Slot 1 (4:00 - 5:30 PM)</span>
+                                        <span class="flex items-center gap-2"><i data-lucide="clock"
+                                                class="w-4 h-4 text-amber-300"></i> Preferred Timing:</span>
+                                        <span class="font-semibold text-white" id="summary-timing-text">Evening Slot 1
+                                            (4:00 - 5:30 PM)</span>
                                     </div>
                                     <div class="flex items-center justify-between">
-                                        <span class="flex items-center gap-2"><i data-lucide="shield-check" class="w-4 h-4 text-amber-300"></i> Mode:</span>
+                                        <span class="flex items-center gap-2"><i data-lucide="shield-check"
+                                                class="w-4 h-4 text-amber-300"></i> Mode:</span>
                                         <span class="font-semibold text-white">Offline Classroom Coaching</span>
                                     </div>
                                     <div class="flex items-center justify-between">
-                                        <span class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-amber-300"></i> Center:</span>
+                                        <span class="flex items-center gap-2"><i data-lucide="map-pin"
+                                                class="w-4 h-4 text-amber-300"></i> Center:</span>
                                         <span class="font-semibold text-white">Duplex 37, Sailashree Vihar</span>
                                     </div>
                                 </div>
 
                                 <!-- Live Seat Status Pill -->
                                 <div class="p-3.5 rounded-xl bg-white/10 border border-white/15 mb-6 text-center">
-                                    <span class="text-xs font-bold text-amber-300 uppercase tracking-widest block mb-1">⚡ Seat Status</span>
-                                    <span class="text-sm font-semibold text-white" id="summary-seat-status">🔥 Popular Batch (3 Slots Left)</span>
+                                    <span
+                                        class="text-xs font-bold text-amber-300 uppercase tracking-widest block mb-1">⚡
+                                        Seat Status</span>
+                                    <span class="text-sm font-semibold text-white" id="summary-seat-status">🔥 Popular
+                                        Batch (3 Slots Left)</span>
                                 </div>
                             </div>
 
                             <div class="pt-4 border-t" style="border-color: rgba(255,255,255,0.15);">
                                 <p class="text-xs text-white/70 leading-relaxed mb-3">
-                                    * Submitting an enquiry reserves your demo class slot for 48 hours. Our coordinator will call you to confirm timing.
+                                    * Submitting an enquiry reserves your demo class slot for 48 hours. Our coordinator
+                                    will call you to confirm timing.
                                 </p>
-                                <a href="tel:+918328922917" class="text-sm font-bold flex items-center justify-center gap-2 text-amber-300 hover:text-white transition-colors">
-                                    <i data-lucide="phone-call" class="w-4 h-4"></i> Admissions Helpline: +91 83289 22917
+                                <a href="tel:+918328922917"
+                                    class="text-sm font-bold flex items-center justify-center gap-2 text-amber-300 hover:text-white transition-colors">
+                                    <i data-lucide="phone-call" class="w-4 h-4"></i> Admissions Helpline: +91 83289
+                                    22917
                                 </a>
-                    </div>
-                </div>
+                            </div>
+                        </div>
 
-            </div>
+                    </div>
         </section>
 
 
@@ -4029,7 +4289,8 @@
                     <span class="eyebrow">Admissions Help</span>
                     <h2 class="type-h2">Frequently Asked Questions</h2>
                     <div class="section-divider"></div>
-                    <p class="mt-3 text-muted text-sm">Everything you need to know about joining ENGLISHJIBI Classes.</p>
+                    <p class="mt-3 text-muted text-sm">Everything you need to know about joining ENGLISHJIBI Classes.
+                    </p>
                 </div>
 
                 <div class="space-y-4 reveal-on-scroll">
@@ -4040,7 +4301,8 @@
                             <i data-lucide="chevron-down" class="faq-icon"></i>
                         </div>
                         <div class="faq-a">
-                            <p>Yes! We offer a free 1-day demo session so parents and students can experience Chiranjibi Sir's teaching methodology firsthand before finalizing admission.</p>
+                            <p>Yes! We offer a free 1-day demo session so parents and students can experience Chiranjibi
+                                Sir's teaching methodology firsthand before finalizing admission.</p>
                         </div>
                     </div>
 
@@ -4051,7 +4313,9 @@
                             <i data-lucide="chevron-down" class="faq-icon"></i>
                         </div>
                         <div class="faq-a">
-                            <p>We maintain strict batch caps of 15 to 20 students per class. This guarantees that every student receives individual guidance, personal feedback, and opportunities during oral drills.</p>
+                            <p>We maintain strict batch caps of 15 to 20 students per class. This guarantees that every
+                                student receives individual guidance, personal feedback, and opportunities during oral
+                                drills.</p>
                         </div>
                     </div>
 
@@ -4062,7 +4326,9 @@
                             <i data-lucide="chevron-down" class="faq-icon"></i>
                         </div>
                         <div class="faq-a">
-                            <p>Our curriculum is tailored specifically for CBSE & NCERT pattern students from top Bhubaneswar schools like DAV, ODM, DPS, SAI International, Narayana, KIIT, and Mother's Public School.</p>
+                            <p>Our curriculum is tailored specifically for CBSE & NCERT pattern students from top
+                                Bhubaneswar schools like DAV, ODM, DPS, SAI International, Narayana, KIIT, and Mother's
+                                Public School.</p>
                         </div>
                     </div>
 
@@ -4073,7 +4339,9 @@
                             <i data-lucide="chevron-down" class="faq-icon"></i>
                         </div>
                         <div class="faq-a">
-                            <p>We conduct regular weekly written tests and oral evaluations. Test results and monthly performance cards are shared directly with parents via WhatsApp and regular PTM sessions.</p>
+                            <p>We conduct regular weekly written tests and oral evaluations. Test results and monthly
+                                performance cards are shared directly with parents via WhatsApp and regular PTM
+                                sessions.</p>
                         </div>
                     </div>
 
@@ -4084,7 +4352,9 @@
                             <i data-lucide="chevron-down" class="faq-icon"></i>
                         </div>
                         <div class="faq-a">
-                            <p>Our institute is conveniently located at Duplex 37, Sailashree Vihar, Bhubaneswar, Odisha – 751021. Easy access for students from Patia, Sailashree Vihar, Damana, and Chandrasekharpur.</p>
+                            <p>Our institute is conveniently located at Duplex 37, Sailashree Vihar, Bhubaneswar, Odisha
+                                – 751021. Easy access for students from Patia, Sailashree Vihar, Damana, and
+                                Chandrasekharpur.</p>
                         </div>
                     </div>
                 </div>
@@ -4124,7 +4394,10 @@
                     <div class="ink-card p-5 text-center">
                         <div class="w-10 h-10 rounded-xl mx-auto mb-3 flex items-center justify-center"
                             style="background: rgba(37,211,102,0.1);">
-                            <svg viewBox="0 0 24 24" width="20" height="20" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="#25D366">
+                                <path
+                                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                            </svg>
                         </div>
                         <h4 class="font-semibold text-sm mb-1" style="color: var(--text-heading);">WhatsApp</h4>
                         <a href="https://wa.me/918328922917" class="text-sm" style="color: var(--text-link);">+91 83289
@@ -4146,7 +4419,8 @@
                         </div>
                         <h4 class="font-semibold text-sm mb-1" style="color: var(--text-heading);">Address</h4>
                         <p class="text-xs leading-relaxed" style="color: var(--text-muted);">
-                            Duplex 37, Infront of DAV Public School, near Tarini Temple, Phase II, Sailashree Vihar, Chandrasekharpur, Bhubaneswar, Odisha 751021
+                            Duplex 37, Infront of DAV Public School, near Tarini Temple, Phase II, Sailashree Vihar,
+                            Chandrasekharpur, Bhubaneswar, Odisha 751021
                         </p>
                     </div>
                 </div>
@@ -4179,7 +4453,8 @@
                                             placeholder="Write your message..." required></textarea>
                                     </div>
                                 </div>
-                                <button type="submit" id="contact-submit-btn" class="btn-primary blob-fill w-full justify-center">
+                                <button type="submit" id="contact-submit-btn"
+                                    class="btn-primary blob-fill w-full justify-center">
                                     <span class="blob-fill__label">
                                         <span class="btn-text">Send Message</span>
                                         <span class="btn-spinner hidden"><svg class="animate-spin w-4 h-4"
@@ -4191,9 +4466,9 @@
                                             </svg></span>
                                     </span>
                                     <span class="blob-fill__inner"><span class="blob-fill__blobs">
-                                        <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
-                                        <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
-                                    </span></span>
+                                            <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
+                                            <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
+                                        </span></span>
                                 </button>
                                 <div id="contact-form-feedback"></div>
                             </form>
@@ -4205,17 +4480,20 @@
                             <iframe
                                 src="https://maps.google.com/maps?q=8RM6%2BFF%20Bhubaneswar%2C%20Odisha&t=&z=17&ie=UTF8&iwloc=&output=embed"
                                 width="100%" height="100%" style="border:0; min-height: 420px;" allowfullscreen=""
-                                loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="ENGLISHJIBI Classes Location Map (8RM6+FF Bhubaneswar)">
+                                loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                                title="ENGLISHJIBI Classes Location Map (8RM6+FF Bhubaneswar)">
                             </iframe>
                             <!-- Direct Directions Link Overlay -->
                             <div class="absolute bottom-4 left-4 right-4 sm:left-auto sm:right-4 z-10">
                                 <a href="https://www.google.com/maps/search/?api=1&query=8RM6%2BFF+Bhubaneswar%2C+Odisha"
-                                    target="_blank" rel="noopener" class="btn-primary blob-fill text-xs py-2 px-4 shadow-lg">
-                                    <span class="blob-fill__label"><i data-lucide="navigation" class="w-4 h-4"></i> Get Directions (8RM6+FF) &#8599;</span>
+                                    target="_blank" rel="noopener"
+                                    class="btn-primary blob-fill text-xs py-2 px-4 shadow-lg">
+                                    <span class="blob-fill__label"><i data-lucide="navigation" class="w-4 h-4"></i> Get
+                                        Directions (8RM6+FF) &#8599;</span>
                                     <span class="blob-fill__inner"><span class="blob-fill__blobs">
-                                        <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
-                                        <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
-                                    </span></span>
+                                            <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
+                                            <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
+                                        </span></span>
                                 </a>
                             </div>
                         </div>
@@ -4273,7 +4551,8 @@
                     <div class="flex flex-col gap-3 text-sm" style="color: var(--text-on-navy-muted);">
                         <p class="flex items-start gap-2 text-xs leading-relaxed">
                             <i data-lucide="map-pin" class="w-4 h-4 mt-0.5 shrink-0"></i>
-                            Duplex 37, Infront of DAV Public School, near Tarini Temple, Phase II, Sailashree Vihar, Chandrasekharpur, Bhubaneswar, Odisha 751021
+                            Duplex 37, Infront of DAV Public School, near Tarini Temple, Phase II, Sailashree Vihar,
+                            Chandrasekharpur, Bhubaneswar, Odisha 751021
                         </p>
                         <a href="tel:+918328922917" class="no-underline hover:underline flex items-center gap-2"
                             style="color: var(--text-on-navy-muted);">
@@ -4324,8 +4603,8 @@
             <div class="pt-6 text-center text-xs"
                 style="border-top: 1px solid rgba(234,239,250,0.10); color: var(--text-on-navy-muted);">
                 © 2024–2027 ENGLISHJIBI CLASSES. | Website Designed & Developed by <a
-                    href="https://sk-mallick.github.io/codemaster-sk" target="_blank" rel="noopener"
-                    class="underline" style="color: var(--gold-light);">Subham Kumar Mallick</a>
+                    href="https://sk-mallick.github.io/codemaster-sk" target="_blank" rel="noopener" class="underline"
+                    style="color: var(--gold-light);">Subham Kumar Mallick</a>
             </div>
         </div>
     </footer>
@@ -4365,9 +4644,9 @@
             <button onclick="closeSuccessModal()" class="btn-primary blob-fill">
                 <span class="blob-fill__label">Close</span>
                 <span class="blob-fill__inner"><span class="blob-fill__blobs">
-                    <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
-                    <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
-                </span></span>
+                        <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
+                        <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
+                    </span></span>
             </button>
         </div>
     </div>
@@ -4975,9 +5254,9 @@
                         const mobileVid = document.getElementById('founder-video-mobile');
 
                         if (desktopVid && window.innerWidth >= 1024) {
-                            desktopVid.play().catch(() => {});
+                            desktopVid.play().catch(() => { });
                         } else if (mobileVid) {
-                            mobileVid.play().catch(() => {});
+                            mobileVid.play().catch(() => { });
                         }
                         observer.unobserve(entry.target);
                     }
@@ -5012,6 +5291,9 @@
             }
         });
 
+        /* ═══════════════════════════════════════════════
+           INIT
+           ═══════════════════════════════════════════════ */
         /* ═══════════════════════════════════════════════
            FEATURED APPLICATION SHOWCASE
            Progressive-enhancement scroll reveal, desktop
