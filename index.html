@@ -5129,9 +5129,12 @@
             if (track && slides.length) {
                 const isDesktopTwoUp = () => window.innerWidth >= 1024;
 
+                const getTrackPadLeft = () => parseFloat(getComputedStyle(track).paddingLeft) || 0;
+
                 const updateGalleryUI = () => {
                     const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
                     const scrollLeft = track.scrollLeft;
+                    const padLeft = getTrackPadLeft();
                     const atStart = scrollLeft <= 6;
                     const atEnd = maxScroll <= 6 || scrollLeft >= maxScroll - 6;
 
@@ -5152,7 +5155,7 @@
                     } else {
                         let minDiff = Infinity;
                         slides.forEach((slide, idx) => {
-                            const diff = Math.abs(slide.offsetLeft - scrollLeft);
+                            const diff = Math.abs((slide.offsetLeft - padLeft) - scrollLeft);
                             if (diff < minDiff) {
                                 minDiff = diff;
                                 activeIndex = idx;
@@ -5171,9 +5174,18 @@
                 };
 
                 const scrollByStep = (direction) => {
-                    const step = isDesktopTwoUp()
-                        ? track.clientWidth
-                        : (slides[0].offsetWidth + 14);
+                    const padLeft = getTrackPadLeft();
+                    if (isDesktopTwoUp()) {
+                        const targetLeft = direction > 0
+                            ? Math.max(0, slides[2].offsetLeft - padLeft)
+                            : 0;
+                        track.scrollTo({
+                            left: targetLeft,
+                            behavior: prefersReducedMotion ? 'auto' : 'smooth'
+                        });
+                        return;
+                    }
+                    const step = slides[0].offsetWidth + 14;
                     track.scrollBy({
                         left: direction * step,
                         behavior: prefersReducedMotion ? 'auto' : 'smooth'
@@ -5185,12 +5197,13 @@
 
                 dots.forEach((dot, idx) => {
                     dot.addEventListener('click', () => {
+                        const padLeft = getTrackPadLeft();
                         const targetSlide = isDesktopTwoUp()
                             ? slides[idx < 2 ? 0 : 2]
                             : slides[idx];
                         if (!targetSlide) return;
                         track.scrollTo({
-                            left: targetSlide.offsetLeft,
+                            left: Math.max(0, targetSlide.offsetLeft - padLeft),
                             behavior: prefersReducedMotion ? 'auto' : 'smooth'
                         });
                     });
