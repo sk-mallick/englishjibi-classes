@@ -1863,6 +1863,736 @@
             border: 1px solid rgba(242, 175, 19, 0.30);
             box-shadow: 0 12px 32px rgba(14, 42, 84, 0.25);
         }
+
+        /* ═══════════════════════════════════════════════════════
+           FEATURED APPLICATION SHOWCASE
+           Inherits --bg-page, Royal Ink palette & Lora/Inter type.
+           No wrapper cards, no duplicate device frames.
+           ═══════════════════════════════════════════════════════ */
+        .app-showcase-section {
+            padding: clamp(2.5rem, 5vw, 4.25rem) clamp(1rem, 4vw, 1.5rem);
+            position: relative;
+            overflow-x: clip;
+            scroll-margin-top: 124px;
+        }
+
+        .app-showcase-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* ── Play Store-clarity App Header ───────────────────── */
+        .app-header {
+            display: flex;
+            flex-direction: column;
+            gap: 1.125rem;
+            margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
+        }
+
+        .app-identity-block {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            min-width: 0;
+        }
+
+        .app-identity-row {
+            display: flex;
+            align-items: center;
+            gap: 0.875rem;
+            min-width: 0;
+        }
+
+        .app-icon-frame {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            padding: 3px;
+            overflow: hidden;
+            flex-shrink: 0;
+            background: #FFFFFF;
+            border: 1px solid rgba(14, 42, 84, 0.12);
+            box-shadow: 0 4px 12px rgba(14, 42, 84, 0.10);
+        }
+
+        .app-icon-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 10px;
+            display: block;
+        }
+
+        .app-title-stack {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .app-title-line {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.45rem 0.65rem;
+        }
+
+        .app-title {
+            font-family: 'Lora', serif;
+            font-size: clamp(1.3rem, 2.6vw, 2rem);
+            font-weight: 700;
+            line-height: 1.18;
+            letter-spacing: -0.015em;
+            color: var(--text-heading);
+            text-wrap: balance;
+        }
+
+        .app-platform-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.6875rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--brand-royal);
+            background: rgba(17, 50, 100, 0.08);
+            border: 1px solid rgba(17, 50, 100, 0.14);
+            padding: 0.22rem 0.6rem;
+            border-radius: 9999px;
+            white-space: nowrap;
+        }
+
+        .app-tagline {
+            font-size: clamp(0.8125rem, 1.3vw, 0.9375rem);
+            font-weight: 600;
+            color: var(--brand-royal);
+            margin-top: 0.2rem;
+            line-height: 1.35;
+        }
+
+        .app-description {
+            font-size: clamp(0.875rem, 1.25vw, 0.96875rem);
+            line-height: 1.6;
+            color: #334155;
+            max-width: 60ch;
+            text-wrap: pretty;
+        }
+
+        .app-meta-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+
+        .app-specs-strip {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            align-items: center;
+            border-top: 1px solid var(--border-default);
+            border-bottom: 1px solid var(--border-default);
+            padding: 0.65rem 0;
+        }
+
+        .app-spec-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 0 0.45rem;
+            position: relative;
+        }
+
+        .app-spec-item + .app-spec-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 15%;
+            bottom: 15%;
+            width: 1px;
+            background: var(--border-default);
+        }
+
+        .app-spec-val {
+            font-size: 0.9375rem;
+            font-weight: 800;
+            color: var(--text-heading);
+            line-height: 1.2;
+            letter-spacing: -0.01em;
+        }
+
+        .app-spec-lbl {
+            font-size: 0.72rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            line-height: 1.25;
+            margin-top: 0.15rem;
+        }
+
+        .app-cta-row {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 0.6rem;
+        }
+
+        .app-cta-row .btn-primary {
+            justify-content: center;
+            padding: 0.78rem 1.5rem;
+            min-height: 46px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .app-secondary-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--brand-royal);
+            padding: 0.35rem 0.25rem;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: color 0.2s ease;
+        }
+
+        .app-secondary-link:hover {
+            color: var(--brand-red);
+        }
+
+        .app-secondary-link svg {
+            transition: transform 0.2s var(--ease-premium);
+        }
+
+        .app-secondary-link:hover svg {
+            transform: translateX(3px);
+        }
+
+        /* ── Multi-Device Showcase Stage ─────────────────────── */
+        .app-stage {
+            display: flex;
+            flex-direction: column;
+            gap: 2.25rem;
+        }
+
+        .app-device-group {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .app-device-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .app-device-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            color: var(--text-heading);
+        }
+
+        .app-device-kicker svg {
+            width: 15px;
+            height: 15px;
+            stroke: var(--brand-royal);
+        }
+
+        .app-device-status {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        /* Laptop Primary Anchor */
+        .app-laptop-frame-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 2864 / 1646;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .app-laptop-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            filter: drop-shadow(0 18px 28px rgba(14, 42, 84, 0.16)) drop-shadow(0 4px 10px rgba(14, 42, 84, 0.08));
+            transition: opacity 0.24s var(--ease-premium), transform 0.35s var(--ease-premium);
+            cursor: zoom-in;
+            user-select: none;
+        }
+
+        .app-laptop-img.is-swapping {
+            opacity: 0.35;
+        }
+
+        /* Desktop View Switcher Pills */
+        .app-view-tabs-wrap {
+            position: relative;
+            margin-top: 0.95rem;
+            max-width: 100%;
+        }
+
+        .app-view-tabs-wrap::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 28px;
+            background: linear-gradient(to left, var(--bg-page) 0%, rgba(244, 247, 251, 0) 100%);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .app-view-tabs {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            padding: 0.15rem 1.25rem 0.15rem 0.1rem;
+            max-width: 100%;
+        }
+
+        .app-view-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .app-view-tab {
+            flex-shrink: 0;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            background: transparent;
+            border: 1px solid var(--border-default);
+            border-radius: 9999px;
+            padding: 0.36rem 0.8rem;
+            cursor: pointer;
+            transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+            white-space: nowrap;
+            min-height: 32px;
+        }
+
+        .app-view-tab:hover {
+            color: var(--text-heading);
+            border-color: var(--border-strong);
+            background: rgba(14, 42, 84, 0.04);
+        }
+
+        .app-view-tab.active {
+            color: #FFFFFF;
+            background: var(--brand-navy);
+            border-color: var(--brand-navy);
+        }
+
+        /* Mobile iPhone Gallery */
+        .app-swipe-hint {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--brand-royal);
+            transition: opacity 0.25s ease;
+        }
+
+        .app-swipe-hint.is-done {
+            opacity: 0.45;
+        }
+
+        .app-mobile-gallery-wrap {
+            position: relative;
+            width: 100%;
+            min-width: 0;
+        }
+
+        /* Subtle right-edge scroll affordance fade on mobile & tablet */
+        .app-mobile-gallery-wrap::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 1.5rem;
+            width: 30px;
+            background: linear-gradient(to left, var(--bg-page) 0%, rgba(244, 247, 251, 0) 100%);
+            pointer-events: none;
+            z-index: 2;
+            transition: opacity 0.25s ease;
+        }
+
+        .app-mobile-gallery-wrap.is-at-end::after {
+            opacity: 0;
+        }
+
+        .app-mobile-track {
+            display: flex;
+            align-items: flex-end;
+            gap: 0.85rem;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            padding: 16px 14px 22px;
+            margin: -16px -14px -18px;
+        }
+
+        .app-mobile-track::-webkit-scrollbar {
+            display: none;
+        }
+
+        .app-phone-slide {
+            flex: 0 0 156px;
+            scroll-snap-align: start;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            min-width: 0;
+        }
+
+        .app-phone-img-wrap {
+            width: 100%;
+            aspect-ratio: 888 / 1824;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .app-phone-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            filter: drop-shadow(0 12px 20px rgba(14, 42, 84, 0.14)) drop-shadow(0 3px 6px rgba(14, 42, 84, 0.08));
+            transition: transform 0.35s var(--ease-premium);
+            cursor: zoom-in;
+            user-select: none;
+        }
+
+        @media (hover: hover) {
+            .app-phone-slide:hover .app-phone-img {
+                transform: translateY(-4px);
+            }
+        }
+
+        .app-phone-caption {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-align: center;
+            line-height: 1.2;
+            white-space: nowrap;
+        }
+
+        /* Mobile Gallery Pager & Arrows */
+        .app-mobile-pager {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-top: 0.65rem;
+            min-height: 32px;
+        }
+
+        .app-pager-dots {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .app-pager-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 9999px;
+            background: rgba(14, 42, 84, 0.22);
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            transition: width 0.25s var(--ease-premium), background 0.2s ease;
+        }
+
+        .app-pager-dot.active {
+            width: 22px;
+            background: var(--brand-navy);
+        }
+
+        .app-pager-arrows {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .app-pager-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 9999px;
+            border: 1px solid var(--border-default);
+            background: transparent;
+            color: var(--text-heading);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+        }
+
+        .app-pager-btn:hover:not(:disabled) {
+            background: rgba(14, 42, 84, 0.06);
+            border-color: var(--border-strong);
+        }
+
+        .app-pager-btn:disabled {
+            opacity: 0.35;
+            cursor: default;
+        }
+
+        /* ── Responsive Tuning Across All 9 Viewports ────────── */
+        @media (min-width: 360px) {
+            .app-phone-slide {
+                flex: 0 0 162px;
+            }
+        }
+
+        @media (min-width: 410px) {
+            .app-icon-frame {
+                width: 58px;
+                height: 58px;
+            }
+            .app-phone-slide {
+                flex: 0 0 172px;
+            }
+        }
+
+        @media (min-width: 640px) {
+            .app-cta-row {
+                flex-direction: row;
+                align-items: center;
+                gap: 1.125rem;
+            }
+            .app-cta-row .btn-primary {
+                width: auto;
+            }
+            .app-phone-slide {
+                flex: 0 0 184px;
+            }
+        }
+
+        /* Tablet (768px – 1023px) */
+        @media (min-width: 768px) {
+            .app-header {
+                gap: 1.25rem;
+            }
+            .app-icon-frame {
+                width: 64px;
+                height: 64px;
+                border-radius: 16px;
+            }
+            .app-meta-actions {
+                flex-direction: row;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+                gap: 1rem 1.5rem;
+            }
+            .app-specs-strip {
+                border-top: none;
+                border-bottom: none;
+                padding: 0;
+                display: flex;
+                align-items: center;
+                gap: 1.1rem;
+            }
+            .app-spec-item {
+                align-items: flex-start;
+                text-align: left;
+                padding: 0;
+            }
+            .app-spec-item + .app-spec-item {
+                padding-left: 1.1rem;
+            }
+            .app-spec-item + .app-spec-item::before {
+                top: 10%;
+                bottom: 10%;
+            }
+            .app-laptop-frame-wrap {
+                max-width: 620px;
+                margin: 0 auto;
+            }
+            .app-view-tabs-wrap::after {
+                display: none;
+            }
+            .app-view-tabs {
+                justify-content: center;
+                padding: 0.15rem 0.1rem;
+            }
+            .app-mobile-track {
+                gap: 1.15rem;
+            }
+            .app-phone-slide {
+                flex: 0 0 188px;
+            }
+        }
+
+        /* Laptop & Desktop (1024px, 1280px, 1440px, 1920px) */
+        @media (min-width: 1024px) {
+            .app-header {
+                flex-direction: row;
+                align-items: flex-end;
+                justify-content: space-between;
+                gap: 2.5rem;
+                margin-bottom: 2.5rem;
+            }
+            .app-identity-block {
+                flex: 1 1 auto;
+                max-width: 640px;
+            }
+            .app-meta-actions {
+                flex-direction: column;
+                align-items: flex-end;
+                gap: 1rem;
+                flex-shrink: 0;
+            }
+            .app-specs-strip {
+                gap: 1.35rem;
+            }
+            .app-spec-item {
+                align-items: flex-end;
+                text-align: right;
+            }
+            .app-spec-item + .app-spec-item {
+                padding-left: 1.35rem;
+            }
+            .app-cta-row {
+                justify-content: flex-end;
+            }
+
+            /* Balanced asymmetric 2-zone composition */
+            .app-stage {
+                display: grid;
+                grid-template-columns: minmax(0, 1.52fr) minmax(0, 1fr);
+                gap: clamp(1.75rem, 3vw, 2.75rem);
+                align-items: end;
+            }
+
+            /* Clean studio look on desktop: remove mobile sub-headers above devices */
+            .app-device-header {
+                display: none;
+            }
+
+            .app-laptop-frame-wrap {
+                max-width: 690px;
+                margin: 0;
+            }
+
+            .app-view-tabs-wrap {
+                margin-top: 1.15rem;
+            }
+
+            .app-view-tabs {
+                justify-content: flex-start;
+            }
+
+            /* Disable edge fade on desktop 2-up symmetric pair */
+            .app-mobile-gallery-wrap::after {
+                display: none;
+            }
+
+            /* Generous negative-margin padding prevents drop-shadow clipping while keeping 0px baseline alignment */
+            .app-mobile-track {
+                gap: 1rem;
+                padding: 20px 18px 26px;
+                margin: -20px -18px -26px;
+            }
+
+            /* Exactly 2 crisp unclipped iPhones visible side-by-side in right column */
+            .app-phone-slide {
+                flex: 0 0 calc(50% - 0.5rem);
+                gap: 0;
+            }
+
+            .app-phone-img-wrap {
+                width: auto;
+                height: 295px;
+                max-width: 100%;
+                aspect-ratio: 888 / 1824;
+            }
+
+            .app-phone-caption {
+                display: none;
+            }
+
+            .app-mobile-pager {
+                margin-top: 1.15rem;
+                min-height: 35px;
+            }
+        }
+
+        @media (min-width: 1280px) {
+            .app-phone-img-wrap {
+                height: 344px;
+            }
+            .app-mobile-track {
+                gap: 1.125rem;
+            }
+            .app-phone-slide {
+                flex: 0 0 calc(50% - 0.5625rem);
+            }
+        }
+
+        /* ── Progressive-Enhancement Scroll Reveal ─────────────
+           Visible by default if JS or animations are disabled.
+           JS applies .app-reveal-ready only to below-fold items
+           when motion is permitted, then transitions to .is-revealed. */
+        .app-reveal {
+            opacity: 1;
+            transform: none;
+        }
+
+        .app-reveal.app-reveal-ready {
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 0.65s var(--ease-premium) var(--reveal-delay, 0ms),
+                        transform 0.65s var(--ease-premium) var(--reveal-delay, 0ms);
+            will-change: opacity, transform;
+        }
+
+        .app-reveal.app-reveal-ready.is-revealed {
+            opacity: 1;
+            transform: translateY(0);
+            will-change: auto;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .app-reveal,
+            .app-reveal.app-reveal-ready,
+            .app-reveal.app-reveal-ready.is-revealed {
+                opacity: 1 !important;
+                transform: none !important;
+                transition: none !important;
+                will-change: auto !important;
+            }
+            .app-laptop-img,
+            .app-phone-img,
+            .app-mobile-track {
+                transition: none !important;
+                scroll-behavior: auto !important;
+            }
+        }
     </style>
 
     <style>
@@ -2041,7 +2771,209 @@
             </div>
         </section>
 
-        <!-- ── 03 · SCHOOL TRUST STRIP (NEW) ──────── -->
+        <!-- ── 03 · FEATURED APPLICATION SHOWCASE ──────── -->
+        <section class="app-showcase-section section-base" id="student-portal" aria-labelledby="app-showcase-title">
+            <div class="app-showcase-container">
+                <!-- Play Store-clarity Application Identity & Action Header -->
+                <div class="app-header app-reveal" style="--reveal-delay: 0ms;">
+                    <div class="app-identity-block">
+                        <div class="app-identity-row">
+                            <div class="app-icon-frame">
+                                <img src="img/icon.webp" alt="EnglishJibi Student Portal App Icon" width="64" height="64" loading="eager">
+                            </div>
+                            <div class="app-title-stack">
+                                <div class="app-title-line">
+                                    <h2 id="app-showcase-title" class="app-title">EnglishJibi Student Portal</h2>
+                                    <span class="app-platform-tag">Web &amp; Mobile App</span>
+                                </div>
+                                <p class="app-tagline">Grammar, CBSE Board &amp; Olympiad Practice Platform</p>
+                            </div>
+                        </div>
+                        <p class="app-description">
+                            Master English grammar through 300+ structured practice sets, live student leaderboards,
+                            topic-wise video lectures, and unlockable PDF solutions — seamlessly synced across laptop and phone.
+                        </p>
+                    </div>
+
+                    <div class="app-meta-actions">
+                        <div class="app-specs-strip" aria-label="Application highlights">
+                            <div class="app-spec-item">
+                                <span class="app-spec-val">300+</span>
+                                <span class="app-spec-lbl">Practice Sets</span>
+                            </div>
+                            <div class="app-spec-item">
+                                <span class="app-spec-val">3 Tracks</span>
+                                <span class="app-spec-lbl">Grammar · CBSE · Olympiad</span>
+                            </div>
+                            <div class="app-spec-item">
+                                <span class="app-spec-val">80%+</span>
+                                <span class="app-spec-lbl">PDF Solutions Unlock</span>
+                            </div>
+                        </div>
+
+                        <div class="app-cta-row">
+                            <a href="https://student.englishjibi.com" target="_blank" rel="noopener noreferrer"
+                                class="btn-primary blob-fill text-sm">
+                                <span class="blob-fill__label">
+                                    Launch Student Portal
+                                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                                </span>
+                                <span class="blob-fill__inner"><span class="blob-fill__blobs">
+                                    <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
+                                    <span class="blob-fill__blob"></span><span class="blob-fill__blob"></span>
+                                </span></span>
+                            </a>
+                            <a href="practice.html" class="app-secondary-link">
+                                Try Free Practice
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Multi-Device Showcase Stage (Directly on Page Canvas, Zero Wrapper Card) -->
+                <div class="app-stage">
+                    <!-- Primary Anchor: Laptop Interface (MacBook Air Mockup) -->
+                    <div class="app-device-group app-laptop-group app-reveal" style="--reveal-delay: 110ms;">
+                        <div class="app-device-header">
+                            <span class="app-device-kicker">
+                                <i data-lucide="laptop"></i>
+                                Desktop Interface
+                            </span>
+                            <span class="app-device-status" id="app-laptop-active-label">My Learning Dashboard</span>
+                        </div>
+
+                        <div class="app-laptop-frame-wrap">
+                            <img id="app-laptop-preview"
+                                src="img/app-showcase/laptop-dashboard.webp"
+                                alt="EnglishJibi Student Portal My Learning dashboard shown on a MacBook Air"
+                                width="2864" height="1646"
+                                loading="eager" decoding="async"
+                                class="app-laptop-img"
+                                onclick="openLightbox(this.src)">
+                        </div>
+
+                        <div class="app-view-tabs-wrap">
+                            <div class="app-view-tabs" role="tablist" aria-label="Desktop application screens">
+                                <button type="button" class="app-view-tab active" role="tab" aria-selected="true"
+                                    data-laptop-src="img/app-showcase/laptop-dashboard.webp"
+                                    data-laptop-alt="EnglishJibi Student Portal My Learning dashboard shown on a MacBook Air"
+                                    data-laptop-label="My Learning Dashboard">
+                                    Dashboard
+                                </button>
+                                <button type="button" class="app-view-tab" role="tab" aria-selected="false"
+                                    data-laptop-src="img/app-showcase/laptop-practice-sets.webp"
+                                    data-laptop-alt="EnglishJibi Primary Level practice sets with PDF unlock progress on a MacBook Air"
+                                    data-laptop-label="Practice Sets">
+                                    Practice Sets
+                                </button>
+                                <button type="button" class="app-view-tab" role="tab" aria-selected="false"
+                                    data-laptop-src="img/app-showcase/laptop-leaderboard.webp"
+                                    data-laptop-alt="EnglishJibi live Grammar Leaderboard and Top 5 Achievers on a MacBook Air"
+                                    data-laptop-label="Live Leaderboard">
+                                    Leaderboard
+                                </button>
+                                <button type="button" class="app-view-tab" role="tab" aria-selected="false"
+                                    data-laptop-src="img/app-showcase/laptop-video-hub.webp"
+                                    data-laptop-alt="EnglishJibi Subject-Verb Agreement level selector and YouTube video lecture on a MacBook Air"
+                                    data-laptop-label="Video Hub">
+                                    Video Hub
+                                </button>
+                                <button type="button" class="app-view-tab" role="tab" aria-selected="false"
+                                    data-laptop-src="img/app-showcase/laptop-profile.webp"
+                                    data-laptop-alt="EnglishJibi Student Profile showing overall score, subject breakdown, and activity on a MacBook Air"
+                                    data-laptop-label="Student Profile">
+                                    Profile
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Complementary Previews: Mobile Interface (iPhone 15 Pro Max Mockups) -->
+                    <div class="app-device-group app-mobile-group app-reveal" style="--reveal-delay: 210ms;">
+                        <div class="app-device-header">
+                            <span class="app-device-kicker">
+                                <i data-lucide="smartphone"></i>
+                                Mobile Interface
+                            </span>
+                            <span class="app-swipe-hint" id="app-mobile-swipe-hint" aria-hidden="true">
+                                Swipe to explore
+                                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                            </span>
+                        </div>
+
+                        <div class="app-mobile-gallery-wrap" id="app-mobile-gallery-wrap">
+                            <div class="app-mobile-track" id="app-mobile-track" role="region"
+                                aria-label="Mobile application screenshots" tabindex="0">
+                                <figure class="app-phone-slide">
+                                    <div class="app-phone-img-wrap">
+                                        <img src="img/app-showcase/mobile-dashboard.webp"
+                                            alt="EnglishJibi My Learning mobile dashboard on iPhone 15 Pro Max"
+                                            width="888" height="1824" loading="eager" decoding="async"
+                                            class="app-phone-img"
+                                            onclick="openLightbox(this.src)">
+                                    </div>
+                                    <figcaption class="app-phone-caption">My Learning</figcaption>
+                                </figure>
+
+                                <figure class="app-phone-slide">
+                                    <div class="app-phone-img-wrap">
+                                        <img src="img/app-showcase/mobile-grammar-topics.webp"
+                                            alt="EnglishJibi Grammar practice topics including Tenses, Subject-Verb Agreement, Prepositions, and Articles on iPhone 15 Pro Max"
+                                            width="888" height="1824" loading="eager" decoding="async"
+                                            class="app-phone-img"
+                                            onclick="openLightbox(this.src)">
+                                    </div>
+                                    <figcaption class="app-phone-caption">Grammar Topics</figcaption>
+                                </figure>
+
+                                <figure class="app-phone-slide">
+                                    <div class="app-phone-img-wrap">
+                                        <img src="img/app-showcase/mobile-cbse-hub.webp"
+                                            alt="EnglishJibi CBSE Board Preparation Hub for Class 10 and Class 9 on iPhone 15 Pro Max"
+                                            width="888" height="1824" loading="eager" decoding="async"
+                                            class="app-phone-img"
+                                            onclick="openLightbox(this.src)">
+                                    </div>
+                                    <figcaption class="app-phone-caption">CBSE Board Hub</figcaption>
+                                </figure>
+
+                                <figure class="app-phone-slide">
+                                    <div class="app-phone-img-wrap">
+                                        <img src="img/app-showcase/mobile-grammar-hub.webp"
+                                            alt="EnglishJibi Grammar Hub core topics and student rank tracker on iPhone 15 Pro Max"
+                                            width="888" height="1824" loading="eager" decoding="async"
+                                            class="app-phone-img"
+                                            onclick="openLightbox(this.src)">
+                                    </div>
+                                    <figcaption class="app-phone-caption">Grammar Hub</figcaption>
+                                </figure>
+                            </div>
+                        </div>
+
+                        <div class="app-mobile-pager">
+                            <div class="app-pager-dots" id="app-mobile-dots" role="tablist" aria-label="Mobile preview position">
+                                <button type="button" class="app-pager-dot active" data-slide-index="0" aria-label="Show My Learning mobile preview" aria-selected="true"></button>
+                                <button type="button" class="app-pager-dot" data-slide-index="1" aria-label="Show Grammar Topics mobile preview" aria-selected="false"></button>
+                                <button type="button" class="app-pager-dot" data-slide-index="2" aria-label="Show CBSE Board Hub mobile preview" aria-selected="false"></button>
+                                <button type="button" class="app-pager-dot" data-slide-index="3" aria-label="Show Grammar Hub mobile preview" aria-selected="false"></button>
+                            </div>
+                            <div class="app-pager-arrows">
+                                <span class="text-xs font-semibold mr-1 hidden lg:inline" id="app-desktop-mobile-label" style="color: var(--text-muted);">1–2 of 4 · Mobile</span>
+                                <button type="button" class="app-pager-btn" id="app-mobile-prev" aria-label="Previous mobile screenshots" disabled>
+                                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                                </button>
+                                <button type="button" class="app-pager-btn" id="app-mobile-next" aria-label="Next mobile screenshots">
+                                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── 04 · SCHOOL TRUST STRIP ──────── -->
         <section class="section-warm py-10 overflow-hidden">
             <div class="max-w-5xl mx-auto px-4 reveal-on-scroll">
                 <p class="text-center text-xs font-semibold tracking-widest uppercase mb-5"
@@ -4081,6 +5013,204 @@
         });
 
         /* ═══════════════════════════════════════════════
+           FEATURED APPLICATION SHOWCASE
+           Progressive-enhancement scroll reveal, desktop
+           screen switcher, and touch-synced mobile gallery.
+           ═══════════════════════════════════════════════ */
+        function initAppShowcase() {
+            const section = document.getElementById('student-portal');
+            if (!section) return;
+
+            // 1. Progressive-enhancement scroll reveal
+            // Elements default to opacity:1 in CSS (visible with JS/animations off).
+            const prefersReducedMotion = window.matchMedia &&
+                window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const revealItems = Array.from(section.querySelectorAll('.app-reveal'));
+
+            if (!prefersReducedMotion && 'IntersectionObserver' in window && revealItems.length) {
+                const pending = [];
+                revealItems.forEach(el => {
+                    const rect = el.getBoundingClientRect();
+                    // Only arm reveal animation for items currently below the fold
+                    if (rect.top >= window.innerHeight * 0.94) {
+                        el.classList.add('app-reveal-ready');
+                        pending.push(el);
+                    }
+                });
+
+                if (pending.length) {
+                    const revealEl = (el) => {
+                        el.classList.add('is-revealed');
+                    };
+
+                    const observer = new IntersectionObserver((entries) => {
+                        entries.forEach(entry => {
+                            if (entry.isIntersecting) {
+                                revealEl(entry.target);
+                                observer.unobserve(entry.target);
+                            }
+                        });
+                    }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+
+                    pending.forEach(el => observer.observe(el));
+
+                    // Passive scroll safety net so fast scrolls never miss an element
+                    const onScrollRevealCheck = () => {
+                        let remaining = 0;
+                        pending.forEach(el => {
+                            if (el.classList.contains('is-revealed')) return;
+                            const rect = el.getBoundingClientRect();
+                            if (rect.top < window.innerHeight * 0.96) {
+                                revealEl(el);
+                                observer.unobserve(el);
+                            } else {
+                                remaining++;
+                            }
+                        });
+                        if (remaining === 0) {
+                            window.removeEventListener('scroll', onScrollRevealCheck);
+                        }
+                    };
+                    window.addEventListener('scroll', onScrollRevealCheck, { passive: true });
+                }
+            }
+
+            // 2. Laptop view switcher tabs (smooth crossfade, zero layout shift)
+            const laptopImg = document.getElementById('app-laptop-preview');
+            const laptopLabel = document.getElementById('app-laptop-active-label');
+            const tabs = Array.from(section.querySelectorAll('.app-view-tab'));
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const nextSrc = tab.getAttribute('data-laptop-src');
+                    const nextAlt = tab.getAttribute('data-laptop-alt');
+                    const nextLabel = tab.getAttribute('data-laptop-label');
+                    if (!laptopImg || !nextSrc || laptopImg.getAttribute('src') === nextSrc) return;
+
+                    tabs.forEach(t => {
+                        const isSelected = t === tab;
+                        t.classList.toggle('active', isSelected);
+                        t.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+                    });
+
+                    if (laptopLabel && nextLabel) laptopLabel.textContent = nextLabel;
+
+                    if (prefersReducedMotion) {
+                        laptopImg.src = nextSrc;
+                        if (nextAlt) laptopImg.alt = nextAlt;
+                        return;
+                    }
+
+                    laptopImg.classList.add('is-swapping');
+                    const preloader = new Image();
+                    preloader.onload = () => {
+                        laptopImg.src = nextSrc;
+                        if (nextAlt) laptopImg.alt = nextAlt;
+                        requestAnimationFrame(() => laptopImg.classList.remove('is-swapping'));
+                    };
+                    preloader.onerror = () => {
+                        laptopImg.src = nextSrc;
+                        laptopImg.classList.remove('is-swapping');
+                    };
+                    preloader.src = nextSrc;
+                });
+            });
+
+            // 3. Mobile horizontal gallery: scroll indicators, dots, prev/next buttons
+            const track = document.getElementById('app-mobile-track');
+            const wrap = document.getElementById('app-mobile-gallery-wrap');
+            const prevBtn = document.getElementById('app-mobile-prev');
+            const nextBtn = document.getElementById('app-mobile-next');
+            const swipeHint = document.getElementById('app-mobile-swipe-hint');
+            const desktopMobileLabel = document.getElementById('app-desktop-mobile-label');
+            const dots = Array.from(section.querySelectorAll('#app-mobile-dots .app-pager-dot'));
+            const slides = track ? Array.from(track.querySelectorAll('.app-phone-slide')) : [];
+
+            if (track && slides.length) {
+                const isDesktopTwoUp = () => window.innerWidth >= 1024;
+
+                const updateGalleryUI = () => {
+                    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+                    const scrollLeft = track.scrollLeft;
+                    const atStart = scrollLeft <= 6;
+                    const atEnd = maxScroll <= 6 || scrollLeft >= maxScroll - 6;
+
+                    if (wrap) wrap.classList.toggle('is-at-end', atEnd);
+                    if (prevBtn) prevBtn.disabled = atStart;
+                    if (nextBtn) nextBtn.disabled = atEnd;
+                    if (swipeHint) swipeHint.classList.toggle('is-done', atEnd);
+
+                    // Compute active slide index
+                    let activeIndex = 0;
+                    if (isDesktopTwoUp()) {
+                        activeIndex = scrollLeft > maxScroll * 0.45 ? 2 : 0;
+                        if (desktopMobileLabel) {
+                            desktopMobileLabel.textContent = activeIndex === 0
+                                ? '1–2 of 4 · Mobile'
+                                : '3–4 of 4 · Mobile';
+                        }
+                    } else {
+                        let minDiff = Infinity;
+                        slides.forEach((slide, idx) => {
+                            const diff = Math.abs(slide.offsetLeft - scrollLeft);
+                            if (diff < minDiff) {
+                                minDiff = diff;
+                                activeIndex = idx;
+                            }
+                        });
+                        if (atEnd) activeIndex = slides.length - 1;
+                    }
+
+                    dots.forEach((dot, idx) => {
+                        const isActive = isDesktopTwoUp()
+                            ? (idx === activeIndex || idx === activeIndex + 1)
+                            : (idx === activeIndex);
+                        dot.classList.toggle('active', isActive);
+                        dot.setAttribute('aria-selected', isActive ? 'true' : 'false');
+                    });
+                };
+
+                const scrollByStep = (direction) => {
+                    const step = isDesktopTwoUp()
+                        ? track.clientWidth
+                        : (slides[0].offsetWidth + 14);
+                    track.scrollBy({
+                        left: direction * step,
+                        behavior: prefersReducedMotion ? 'auto' : 'smooth'
+                    });
+                };
+
+                if (prevBtn) prevBtn.addEventListener('click', () => scrollByStep(-1));
+                if (nextBtn) nextBtn.addEventListener('click', () => scrollByStep(1));
+
+                dots.forEach((dot, idx) => {
+                    dot.addEventListener('click', () => {
+                        const targetSlide = isDesktopTwoUp()
+                            ? slides[idx < 2 ? 0 : 2]
+                            : slides[idx];
+                        if (!targetSlide) return;
+                        track.scrollTo({
+                            left: targetSlide.offsetLeft,
+                            behavior: prefersReducedMotion ? 'auto' : 'smooth'
+                        });
+                    });
+                });
+
+                let scrollRaf = null;
+                track.addEventListener('scroll', () => {
+                    if (scrollRaf) return;
+                    scrollRaf = requestAnimationFrame(() => {
+                        scrollRaf = null;
+                        updateGalleryUI();
+                    });
+                }, { passive: true });
+
+                window.addEventListener('resize', updateGalleryUI, { passive: true });
+                updateGalleryUI();
+            }
+        }
+
+        /* ═══════════════════════════════════════════════
            INIT
            ═══════════════════════════════════════════════ */
 
@@ -4088,6 +5218,9 @@
             // Render dynamic sections
             renderHomeCourses();
             renderYoutubeGrid();
+
+            // Init Featured Application Showcase
+            initAppShowcase();
 
             // Init founder video scroll trigger
             initFounderVideoScrollTrigger();
